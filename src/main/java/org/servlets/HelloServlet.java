@@ -1,4 +1,4 @@
-package com.inginerie.software.servlet;
+package org.servlets;
 
 import java.io.*;
 
