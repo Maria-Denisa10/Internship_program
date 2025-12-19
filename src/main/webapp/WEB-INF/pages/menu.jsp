@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <header>
     <%-- Am schimbat bg-ulbs-blue cu bg-primary pentru albastru, sau poți folosi style pentru albastru ULBS --%>
@@ -30,6 +30,17 @@
                         </li>
                     </c:if>
                 </ul>
+
+                <ul class="navbar-nav me-auto mb-2 mb-md-0">
+                    <c:if test="${pageContext.request.userPrincipal != null}">
+                        <li class="nav-item">
+                            <a class="nav-link ${pageContext.request.requestURI.substring(pageContext.request.requestURI.lastIndexOf("/")) eq '/dashboard.jsp' ? ' active' : ''}"
+                               href="${pageContext.request.contextPath}JobServlet"> Dashboard </a>
+                        </li>
+                    </c:if>
+                </ul>
+
+
 
                 <ul class="navbar-nav">
                     <li class="nav-item">

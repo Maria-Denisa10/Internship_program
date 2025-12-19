@@ -12,16 +12,33 @@ import java.io.IOException;
 public class Login extends HttpServlet {
 
     @Override
-    protected void doGet(HttpServletRequest request , HttpServletResponse response) throws ServletException, IOException {
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
 
-        request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward (request, response);
+        if (request.getUserPrincipal() != null) {
+            response.sendRedirect(request.getContextPath() + "/JobServlet");
+        } else {
+
+            request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
+        }
     }
+
+
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String user = request.getParameter("username");
+        String pass = request.getParameter("password");
 
-        request.setAttribute("message","Username or password is incorrect");
+        try {
+            request.login(user, pass);
 
-        request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward (request, response);
-    }
+
+            response.sendRedirect(request.getContextPath() + "/JobServlet");
+
+        } catch (ServletException e) {
+            request.setAttribute("error", "Utilizator sau parolă incorectă");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
         }
+    }
+}

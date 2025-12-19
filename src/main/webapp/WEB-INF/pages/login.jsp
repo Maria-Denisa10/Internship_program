@@ -1,5 +1,5 @@
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
 <t:pageTemplate pageTitle="Login ULBS">
@@ -19,23 +19,16 @@
                         </div>
                     </c:if>
 
-                    <form class="form-signin"  method="POST" action="j_security_check">
-
-                        <div class="form-group mb-3">
-                            <label for="username" class="sr-only">Nume Utilizator</label>
-                            <input type="text"  id="username" name="j_username" class="form-control"
-                                   placeholder="Nume Utilizator" required autofocus/>
+                    <form action="${pageContext.request.contextPath}/Login" method="POST">
+                        <div class="mb-3">
+                            <label>Utilizator</label>
+                            <input type="text" name="username" class="form-control" required>
                         </div>
-
-                        <div class="form-group mb-4">
-                            <label for="password" class="sr-only">Parolă</label>
-                            <input type="password" id="password" name="j_password" class="form-control"
-                                   placeholder="Parolă" required/>
+                        <div class="mb-3">
+                            <label>Parolă</label>
+                            <input type="password" name="password" class="form-control" required>
                         </div>
-
-                        <button class="btn btn-lg btn-primary w-100" type="submit">
-                            Logare
-                        </button>
+                        <button type="submit" class="btn btn-primary w-100">Autentificare</button>
                     </form>
 
                 </div>
