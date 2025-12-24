@@ -6,6 +6,8 @@
     <persistence-unit name="default" transaction-type="JTA">
         <jta-data-source>jdbc/IntershipResource</jta-data-source>
         <class>org.entities.User</class>
+        <class>org.entities.JobPractica</class>
+        <class>org.entities.Candidatura</class>
         <properties>
             <property name="jakarta.persistence.schema-generation.database.action" value="create-or-extend-tables" />
         </properties>

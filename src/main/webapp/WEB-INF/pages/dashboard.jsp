@@ -13,7 +13,7 @@
         <div class="row">
             <c:forEach var="job" items="${jobs}">
                 <div class="col-md-4 mb-3">
-                    <div class="card shadow-sm border-primary">
+                    <div class="card shadow-sm border-primary h-100">
                         <div class="card-header bg-primary text-white">
                             <h5 class="mb-0">${job.numePozitie}</h5>
                         </div>
@@ -22,6 +22,12 @@
                             <p><strong>Perioada:</strong> ${job.perioada}</p>
                             <p>${job.descriere}</p>
                             <span class="badge bg-secondary">Locuri: ${job.numarLocuri}</span>
+                        </div>
+                        <div class="card-footer bg-transparent border-top-0">
+                            <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
+                               class="btn btn-outline-primary w-100">
+                                Apply Now
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -43,7 +49,7 @@
                         <input type="text" name="perioada" class="form-control mb-2" placeholder="Perioada" required>
                         <input type="text" name="numePozitie" class="form-control mb-2" placeholder="Nume Pozitie" required>
                         <textarea name="descriere" class="form-control mb-2" placeholder="Descriere"></textarea>
-                        <input type="number" name="numarPozitie" class="form-control mb-2" placeholder="Numar Pozitii" required>
+                        <input type="number" name="numarLocuri" class="form-control mb-2" placeholder="Numar Pozitii" required>
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Create</button>
