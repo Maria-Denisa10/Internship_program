@@ -21,4 +21,15 @@ public class UserBean {
                 .map(u -> new UserDto(u.getId(), u.getUsername(), u.getEmail()))
                 .collect(Collectors.toList());
     }
+    public UserDto findByUsername(String username) {
+        try {
+            org.entities.User user = entityManager.createQuery(
+                            "SELECT u FROM User u WHERE u.username = :username", org.entities.User.class)
+                    .setParameter("username", username)
+                    .getSingleResult();
+            return new UserDto(user.getId(), user.getUsername(), user.getEmail());
+        } catch (Exception e) {
+            return null;
+        }
+    }
 }

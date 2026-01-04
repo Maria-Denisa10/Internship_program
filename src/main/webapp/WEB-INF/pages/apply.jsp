@@ -37,12 +37,13 @@
                     <h5 class="mt-4 mb-3">Documente</h5>
                     <div class="mb-3">
                         <label class="form-label">Incarca CV (PDF)</label>
-                        <input type="file" name="cvFile" class="form-control" accept="application/pdf" required>
+                        <input type="file" name="cv" class="form-control" accept="application/pdf" required>
+                        <div class="form-text">Te rugam sa incarci doar fisiere in format PDF.</div>
                     </div>
 
                     <div class="mb-3">
                         <label class="form-label">Mesaj suplimentar</label>
-                        <textarea name="mesaj" class="form-control" rows="3"></textarea>
+                        <textarea name="mesaj" class="form-control" rows="3" placeholder="Scrie un scurt mesaj angajatorului..."></textarea>
                     </div>
 
                     <div class="text-center mt-4">

@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <header>
-    <%-- Am schimbat bg-ulbs-blue cu bg-primary pentru albastru, sau poți folosi style pentru albastru ULBS --%>
+    
     <nav class="navbar navbar-expand-md navbar-dark fixed-top shadow-sm" style="background-color:#0B2F63;">
         <div class="container-fluid">
 
@@ -15,7 +15,6 @@
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
                     aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
-
                 <span class="navbar-toggler-icon"></span>
             </button>
 
@@ -28,19 +27,23 @@
                                 <i class="fas fa-users me-1"></i> Utilizatori
                             </a>
                         </li>
-                    </c:if>
-                </ul>
 
-                <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                    <c:if test="${pageContext.request.userPrincipal != null}">
                         <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.substring(pageContext.request.requestURI.lastIndexOf("/")) eq '/dashboard.jsp' ? ' active' : ''}"
-                               href="${pageContext.request.contextPath}JobServlet"> Dashboard </a>
+                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/dashboard.jsp') ? ' active' : ''}"
+                               href="${pageContext.request.contextPath}/JobServlet">
+                                <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                            </a>
+                        </li>
+
+                        <%-- Added My Account link --%>
+                        <li class="nav-item">
+                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/AccountServlet') ? ' active' : ''}"
+                               href="${pageContext.request.contextPath}/AccountServlet">
+                                <i class="fas fa-user-circle me-1"></i> My Account
+                            </a>
                         </li>
                     </c:if>
                 </ul>
-
-
 
                 <ul class="navbar-nav">
                     <li class="nav-item">
@@ -50,7 +53,7 @@
                             </c:when>
                             <c:otherwise>
                                 <a class="nav-link text-white" href="${pageContext.request.contextPath}/Logout">
-                                    <i class="fas fa-user-circle me-1"></i>
+                                    <i class="fas fa-sign-out-alt me-1"></i>
                                         ${pageContext.request.userPrincipal.name} (Logout)
                                 </a>
                             </c:otherwise>

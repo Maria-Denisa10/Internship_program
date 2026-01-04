@@ -33,35 +33,38 @@
                                     <tr>
                                         <th>Nume student</th>
                                         <th>Email</th>
-                                        <th>CV</th>
-                                        <th>Student Info</th>
+                                        <th class="text-center">CV</th>
+                                        <th class="text-center">Student Info</th>
                                     </tr>
                                     </thead>
                                     <tbody>
                                     <c:forEach var="a" items="${block.applicants}">
                                         <tr>
                                             <td>
+                                                    <%-- FIXED: Changed a.id back to a.applicationId --%>
                                                 <a href="${pageContext.request.contextPath}/StudentInfoServlet?applicationId=${a.applicationId}">
                                                         ${a.numeStudent}
                                                 </a>
                                             </td>
                                             <td>${a.emailStudent}</td>
-                                            <td>
+                                            <td class="text-center">
                                                 <c:choose>
                                                     <c:when test="${not empty a.cvFileName}">
-                                                        <a target="_blank" href="${pageContext.request.contextPath}/${a.cvFileName}">
-                                                            Deschide
+                                                        <a target="_blank" class="btn btn-sm btn-info text-white"
+                                                           href="${pageContext.request.contextPath}/FileDownloadServlet?fileName=${a.cvFileName}">
+                                                            <i class="fas fa-file-pdf"></i> Deschide CV
                                                         </a>
                                                     </c:when>
                                                     <c:otherwise>
-                                                        <span class="text-muted">-</span>
+                                                        <span class="text-muted small">-</span>
                                                     </c:otherwise>
                                                 </c:choose>
                                             </td>
-                                            <td>
+                                            <td class="text-center">
+                                                    <%-- FIXED: Changed a.id back to a.applicationId --%>
                                                 <a class="btn btn-sm btn-outline-primary"
                                                    href="${pageContext.request.contextPath}/StudentInfoServlet?applicationId=${a.applicationId}">
-                                                    View
+                                                    <i class="fas fa-eye"></i> View
                                                 </a>
                                             </td>
                                         </tr>
