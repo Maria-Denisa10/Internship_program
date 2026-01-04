@@ -3,9 +3,13 @@ package org.ejb;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.common.ApplicantDto;
+import org.common.JobApplicantsDto;
 import org.common.JobDto;
 import org.entities.JobPractica;
 import org.entities.Candidatura;
+import org.entities.Application;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -68,5 +72,68 @@ public class JobBean {
         application.setMesaj(mesaj);
 
         em.persist(application);
+    }
+
+    // Returnează toate joburile, fiecare cu lista de aplicanți (separat pe job)
+    public List<JobApplicantsDto> findApplicantsGroupedByJob() {
+
+        List<JobPractica> jobs = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
+                .getResultList();
+
+        return jobs.stream().map(job -> {
+
+            List<Candidatura> apps = em.createQuery(
+                            "SELECT c FROM Candidatura c WHERE c.jobId = :jobId ORDER BY c.id DESC",
+                            Candidatura.class)
+                    .setParameter("jobId", job.getId())
+                    .getResultList();
+
+            List<ApplicantDto> applicantDtos = apps.stream()
+                    .map(c -> new ApplicantDto(
+                            c.getId(),
+                            c.getJobId(),
+                            job.getNumePozitie(),
+                            c.getNumeStudent(),
+                            c.getEmailStudent(),
+                            c.getMesaj(),
+                            c.getCvFileName(),
+                            null // photoFileName (îl adăugăm la pasul cu poza)
+                    ))
+                    .collect(Collectors.toList());
+
+            JobDto jobDto = new JobDto(
+                    job.getId(),
+                    job.getDomeniu(),
+                    job.getFirma(),
+                    job.getPerioada(),
+                    job.getNumePozitie(),
+                    job.getDescriere(),
+                    job.getNumarPosturi()
+            );
+
+            return new JobApplicantsDto(jobDto, applicantDtos);
+
+        }).collect(Collectors.toList());
+    }
+
+    //  Returnează un aplicant după applicationId (pentru StudentInfo)
+    public ApplicantDto findApplicantByApplicationId(Long applicationId) {
+
+        Candidatura c = em.find(Candidatura.class, applicationId);
+        if (c == null) return null;
+
+        JobPractica job = em.find(JobPractica.class, c.getJobId());
+        String jobName = (job != null) ? job.getNumePozitie() : ("Job #" + c.getJobId());
+
+        return new ApplicantDto(
+                c.getId(),
+                c.getJobId(),
+                jobName,
+                c.getNumeStudent(),
+                c.getEmailStudent(),
+                c.getMesaj(),
+                c.getCvFileName(),
+                null // photoFileName (îl adăugăm la pasul cu poza)
+        );
     }
 }

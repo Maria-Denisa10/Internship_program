@@ -25,8 +25,13 @@
                         </div>
                         <div class="card-footer bg-transparent border-top-0">
                             <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
-                               class="btn btn-outline-primary w-100">
+                               class="btn btn-outline-primary w-100 mb-2">
                                 Apply Now
+                            </a>
+
+                            <a href="${pageContext.request.contextPath}/ApplicantsServlet"
+                               class="btn btn-outline-dark w-100">
+                                View Applicants
                             </a>
                         </div>
                     </div>
