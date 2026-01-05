@@ -10,7 +10,9 @@
             <div class="card-body">
                 <div class="row mb-3">
                     <div class="col-sm-4 text-muted">Utilizator:</div>
-                    <div class="col-sm-8"><strong>${user.username}</strong></div>
+                    <div class="col-sm-8">
+                        <strong>${user.username}</strong>
+                    </div>
                 </div>
                 <div class="row mb-3">
                     <div class="col-sm-4 text-muted">Email:</div>
@@ -18,7 +20,10 @@
                 </div>
                 <hr>
                 <div class="d-grid">
-                    <a href="${pageContext.request.contextPath}/JobServlet" class="btn btn-secondary">Inapoi la Dashboard</a>
+                    <a href="${pageContext.request.contextPath}/JobServlet"
+                       class="btn btn-secondary">
+                        Inapoi la Dashboard
+                    </a>
                 </div>
             </div>
         </div>
