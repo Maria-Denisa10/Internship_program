@@ -27,6 +27,17 @@ public class JobPractica {
     @Column(name = "numarPosturi")
     private Integer numarPosturi;
 
+    @Column(name = "status")
+    private String status = "PENDING"; // Valori posibile: PENDING, ACCEPTED, REJECTED
+
+    public String getStatus() {
+        return status;
+    }
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+
     public Long getId() {
         return id;
     }

@@ -10,9 +10,11 @@ public class JobDto implements Serializable {
     private String numePozitie;
     private String descriere;
     private Integer numarLocuri;
+    private String status;
 
-
-    public JobDto(Long id, String domeniu, String firma, String perioada, String numePozitie, String descriere, Integer numarLocuri) {
+    // ACTUALIZARE: Am adăugat al 8-lea parametru: String status
+    public JobDto(Long id, String domeniu, String firma, String perioada,
+                  String numePozitie, String descriere, Integer numarLocuri, String status) {
         this.id = id;
         this.domeniu = domeniu;
         this.firma = firma;
@@ -20,6 +22,7 @@ public class JobDto implements Serializable {
         this.numePozitie = numePozitie;
         this.descriere = descriere;
         this.numarLocuri = numarLocuri;
+        this.status = status;
     }
 
     public Long getId() { return id; }
@@ -29,4 +32,5 @@ public class JobDto implements Serializable {
     public String getNumePozitie() { return numePozitie; }
     public String getDescriere() { return descriere; }
     public Integer getNumarLocuri() { return numarLocuri; }
+    public String getStatus() { return status; }
 }

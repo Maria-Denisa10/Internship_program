@@ -2,7 +2,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <header>
-    
+
     <nav class="navbar navbar-expand-md navbar-dark fixed-top shadow-sm" style="background-color:#0B2F63;">
         <div class="container-fluid">
 
@@ -32,6 +32,12 @@
                             <a class="nav-link ${pageContext.request.requestURI.endsWith('/dashboard.jsp') ? ' active' : ''}"
                                href="${pageContext.request.contextPath}/JobServlet">
                                 <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? ' active' : ''}"
+                               href="${pageContext.request.contextPath}/JobApprovalServlet">
+                                <i class="fas fa-check-circle me-1"></i> Joburi
                             </a>
                         </li>
 

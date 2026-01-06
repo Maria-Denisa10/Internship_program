@@ -8,7 +8,6 @@ import org.common.JobApplicantsDto;
 import org.common.JobDto;
 import org.entities.JobPractica;
 import org.entities.Candidatura;
-import org.entities.Application;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,20 +18,18 @@ public class JobBean {
     @PersistenceContext
     private EntityManager em;
 
+    // 1. Returnează TOATE joburile (pentru Admin / Pagina de aprobare)
     public List<JobDto> findAllJobs() {
-        // Fetches all job entities from the database
-        List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class).getResultList();
+        List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
+                .getResultList();
+        return entities.stream().map(this::mapToDto).collect(Collectors.toList());
+    }
 
-        // Maps entities to DTOs for the view layer
-        return entities.stream().map(j -> new JobDto(
-                j.getId(),
-                j.getDomeniu(),
-                j.getFirma(),
-                j.getPerioada(),
-                j.getNumePozitie(),
-                j.getDescriere(),
-                j.getNumarPosturi()
-        )).collect(Collectors.toList());
+    // 2. Returnează doar joburile ACCEPTATE (pentru Dashboard Student)
+    public List<JobDto> findApprovedJobs() {
+        List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j WHERE j.status = 'ACCEPTED'", JobPractica.class)
+                .getResultList();
+        return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
     public void createJob(String domeniu, String firma, String perioada, String nume, String desc, Integer locuri) {
@@ -43,45 +40,36 @@ public class JobBean {
         entity.setNumePozitie(nume);
         entity.setDescriere(desc);
         entity.setNumarPosturi(locuri);
-        em.persist(entity); // Saves the new job to the database
+        entity.setStatus("PENDING"); // Setăm status inițial
+        em.persist(entity);
     }
 
     public JobDto findById(Long jobId) {
-        // Finds a specific job by its ID to display on the Apply page
         JobPractica job = em.find(JobPractica.class, jobId);
-        if (job == null) return null;
+        return (job != null) ? mapToDto(job) : null;
+    }
 
-        return new JobDto(
-                job.getId(),
-                job.getDomeniu(),
-                job.getFirma(),
-                job.getPerioada(),
-                job.getNumePozitie(),
-                job.getDescriere(),
-                job.getNumarPosturi()
-        );
+    public void updateJobStatus(Long jobId, String newStatus) {
+        JobPractica job = em.find(JobPractica.class, jobId);
+        if (job != null) {
+            job.setStatus(newStatus);
+        }
     }
 
     public void createApplication(Long jobId, String nume, String email, String cvName, String mesaj) {
-
         Candidatura application = new Candidatura();
         application.setJobId(jobId);
         application.setNumeStudent(nume);
         application.setEmailStudent(email);
         application.setCvFileName(cvName);
         application.setMesaj(mesaj);
-
         em.persist(application);
     }
 
-    // Returnează toate joburile, fiecare cu lista de aplicanți (separat pe job)
     public List<JobApplicantsDto> findApplicantsGroupedByJob() {
-
-        List<JobPractica> jobs = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
-                .getResultList();
+        List<JobPractica> jobs = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class).getResultList();
 
         return jobs.stream().map(job -> {
-
             List<Candidatura> apps = em.createQuery(
                             "SELECT c FROM Candidatura c WHERE c.jobId = :jobId ORDER BY c.id DESC",
                             Candidatura.class)
@@ -90,35 +78,16 @@ public class JobBean {
 
             List<ApplicantDto> applicantDtos = apps.stream()
                     .map(c -> new ApplicantDto(
-                            c.getId(),
-                            c.getJobId(),
-                            job.getNumePozitie(),
-                            c.getNumeStudent(),
-                            c.getEmailStudent(),
-                            c.getMesaj(),
-                            c.getCvFileName(),
-                            null // photoFileName (îl adăugăm la pasul cu poza)
-                    ))
-                    .collect(Collectors.toList());
+                            c.getId(), c.getJobId(), job.getNumePozitie(),
+                            c.getNumeStudent(), c.getEmailStudent(), c.getMesaj(),
+                            c.getCvFileName(), null
+                    )).collect(Collectors.toList());
 
-            JobDto jobDto = new JobDto(
-                    job.getId(),
-                    job.getDomeniu(),
-                    job.getFirma(),
-                    job.getPerioada(),
-                    job.getNumePozitie(),
-                    job.getDescriere(),
-                    job.getNumarPosturi()
-            );
-
-            return new JobApplicantsDto(jobDto, applicantDtos);
-
+            return new JobApplicantsDto(mapToDto(job), applicantDtos);
         }).collect(Collectors.toList());
     }
 
-    //  Returnează un aplicant după applicationId (pentru StudentInfo)
     public ApplicantDto findApplicantByApplicationId(Long applicationId) {
-
         Candidatura c = em.find(Candidatura.class, applicationId);
         if (c == null) return null;
 
@@ -126,14 +95,17 @@ public class JobBean {
         String jobName = (job != null) ? job.getNumePozitie() : ("Job #" + c.getJobId());
 
         return new ApplicantDto(
-                c.getId(),
-                c.getJobId(),
-                jobName,
-                c.getNumeStudent(),
-                c.getEmailStudent(),
-                c.getMesaj(),
-                c.getCvFileName(),
-                null // photoFileName (îl adăugăm la pasul cu poza)
+                c.getId(), c.getJobId(), jobName,
+                c.getNumeStudent(), c.getEmailStudent(), c.getMesaj(),
+                c.getCvFileName(), null
+        );
+    }
+
+    // Helper privat pentru mapare unitară
+    private JobDto mapToDto(JobPractica j) {
+        return new JobDto(
+                j.getId(), j.getDomeniu(), j.getFirma(), j.getPerioada(),
+                j.getNumePozitie(), j.getDescriere(), j.getNumarPosturi(), j.getStatus()
         );
     }
 }

@@ -21,7 +21,7 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<JobDto> jobs = jobBean.findAllJobs();
+        List<JobDto> jobs = jobBean.findApprovedJobs();
         request.setAttribute("jobs", jobs);
 
         request.getRequestDispatcher("/WEB-INF/pages/dashboard.jsp").forward(request, response);
