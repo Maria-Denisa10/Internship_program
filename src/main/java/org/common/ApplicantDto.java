@@ -3,7 +3,6 @@ package org.common;
 import java.io.Serializable;
 
 public class ApplicantDto implements Serializable {
-
     private Long applicationId;
     private Long jobId;
     private String jobName;
@@ -11,10 +10,11 @@ public class ApplicantDto implements Serializable {
     private String emailStudent;
     private String mesaj;
     private String cvFileName;
-    private String photoFileName;
+    private Integer nota;
+    private String status;
 
     public ApplicantDto(Long applicationId, Long jobId, String jobName, String numeStudent,
-                        String emailStudent, String mesaj, String cvFileName, String photoFileName) {
+                        String emailStudent, String mesaj, String cvFileName, Integer nota, String status) {
         this.applicationId = applicationId;
         this.jobId = jobId;
         this.jobName = jobName;
@@ -22,10 +22,13 @@ public class ApplicantDto implements Serializable {
         this.emailStudent = emailStudent;
         this.mesaj = mesaj;
         this.cvFileName = cvFileName;
-        this.photoFileName = photoFileName;
+        this.nota = nota;
+        this.status = status;
     }
 
-    // These getters allow ${a.applicationId} and ${a.numeStudent} to work in JSP
+    public Integer getNota() { return nota; }
+    public void setNota(Integer nota) { this.nota = nota; }
+    public String getStatus() { return status; }
     public Long getApplicationId() { return applicationId; }
     public Long getJobId() { return jobId; }
     public String getJobName() { return jobName; }
@@ -33,5 +36,4 @@ public class ApplicantDto implements Serializable {
     public String getEmailStudent() { return emailStudent; }
     public String getMesaj() { return mesaj; }
     public String getCvFileName() { return cvFileName; }
-    public String getPhotoFileName() { return photoFileName; }
 }

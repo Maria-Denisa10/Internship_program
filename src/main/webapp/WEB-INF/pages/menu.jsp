@@ -49,6 +49,11 @@
                             </a>
                         </li>
                     </c:if>
+                    <li class="nav-item">
+                        <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
+                            <i class="fas fa-star me-1"></i> Note Studenti
+                        </a>
+                    </li>
                 </ul>
 
                 <ul class="navbar-nav">

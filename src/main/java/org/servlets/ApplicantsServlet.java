@@ -23,4 +23,28 @@ public class ApplicantsServlet extends HttpServlet {
         request.setAttribute("jobApplicants", jobBean.findApplicantsGroupedByJob());
         request.getRequestDispatcher("/WEB-INF/pages/applicants.jsp").forward(request, response);
     }
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+
+        try {
+            Long applicationId = Long.parseLong(request.getParameter("applicationId"));
+            String action = request.getParameter("action");
+
+            if ("ACCEPT".equals(action)) {
+                String result = jobBean.updateApplicantStatus(applicationId, "ACCEPTED");
+                if ("LIMIT_REACHED".equals(result)) {
+                    request.getSession().setAttribute("errorMessage", "Nu mai sunt locuri disponibile pentru acest job!");
+                }
+            } else if ("REJECT".equals(action)) {
+                jobBean.updateApplicantStatus(applicationId, "REJECTED");
+            } else if ("REMOVE".equals(action)) {
+                jobBean.updateApplicantStatus(applicationId, "PENDING");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        response.sendRedirect(request.getContextPath() + "/ApplicantsServlet");
+    }
 }
