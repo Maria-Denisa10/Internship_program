@@ -1,6 +1,7 @@
 package org.servlets;
 
 import jakarta.ejb.EJB;
+import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -14,7 +15,7 @@ import java.util.List;
 @WebServlet(name = "JobServlet", value = "/JobServlet")
 public class JobServlet extends HttpServlet {
 
-    @EJB
+    @Inject
     private JobBean jobBean;
 
     @Override

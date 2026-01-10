@@ -67,24 +67,6 @@
                     <%-- 2. SECȚIUNE EDITARE (Ascunsă implicit) --%>
                 <div id="editSection" style="display: none;">
                     <form action="${pageContext.request.contextPath}/AccountServlet" method="POST" enctype="multipart/form-data">
-                        <div class="row mb-3">
-                            <div class="col-3">
-                                <label class="form-label">Medie An I</label>
-                                <input type="text" name="medieAn1" class="form-control" value="${user.medieAn1}">
-                            </div>
-                            <div class="col-3">
-                                <label class="form-label">Medie An II</label>
-                                <input type="text" name="medieAn2" class="form-control" value="${user.medieAn2}">
-                            </div>
-                            <div class="col-3">
-                                <label class="form-label">Medie An III</label>
-                                <input type="text" name="medieAn3" class="form-control" value="${user.medieAn3}">
-                            </div>
-                            <div class="col-3">
-                                <label class="form-label">Medie An IV</label>
-                                <input type="text" name="medieAn4" class="form-control" value="${user.medieAn4}">
-                            </div>
-                        </div>
 
                         <div class="mb-3">
                             <label class="form-label fw-bold">Modifică Descrierea:</label>

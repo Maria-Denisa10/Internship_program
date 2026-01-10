@@ -27,35 +27,24 @@ public class Login extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        String user = request.getParameter("username");
+        String emailInput = request.getParameter("email");
         String pass = request.getParameter("password");
 
         try {
-            request.login(user, pass);
+            request.login(emailInput, pass);
 
-
-            if (user.endsWith("@admin")) {
-                // response.sendRedirect(request.getContextPath() + "/admin/AdminDashboard");
-
-            } else if (user.endsWith("@departament")) {
-
-                // response.sendRedirect(request.getContextPath() + "/departament/DepartamentHome");
-
-            } else if (user.endsWith("@ulbsibiu")) {
-
-                // response.sendRedirect(request.getContextPath() + "/student/StudentHome");
-
-            } else {
-
-                // response.sendRedirect(request.getContextPath() + "/company/CompanyHome");
+            // Ajustăm verificările de rol bazate pe email
+            if (emailInput.contains("@admin")) {
+                // response.sendRedirect(...)
+            } else if (emailInput.endsWith("@ulbsibiu.ro")) { // Exemplu domeniu student
+                // response.sendRedirect(...)
             }
 
             response.sendRedirect(request.getContextPath() + "/JobServlet");
 
         } catch (ServletException e) {
-            request.setAttribute("error", "Utilizator sau parolă incorectă");
-            request.getRequestDispatcher("/WEB-INF/pages/login.jsp")
-                    .forward(request, response);
+            request.setAttribute("error", "Email sau parolă incorectă");
+            request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
         }
     }
 }

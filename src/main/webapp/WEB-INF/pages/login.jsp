@@ -21,12 +21,12 @@
 
                     <form action="${pageContext.request.contextPath}/Login" method="POST">
                         <div class="mb-3">
-                            <label>Utilizator</label>
-                            <input type="text" name="username" class="form-control" required>
+                            <label>Email:</label>
+                            <input type="text" name="email" class="form-control" placeholder="Email" required>
                         </div>
                         <div class="mb-3">
                             <label>Parolă</label>
-                            <input type="password" name="password" class="form-control" required>
+                            <input type="password" name="password"placeholder="Passoword" class="form-control" required>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Autentificare</button>
                     </form>
