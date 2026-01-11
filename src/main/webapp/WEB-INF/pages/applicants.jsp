@@ -1,7 +1,7 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<t:pageTemplate pageTitle="Gestionare Aplicanți">
+<t:pageTemplate pageTitle="Gestionare Aplicanti">
     <div class="container-fluid mt-4 px-4">
 
         <c:if test="${not empty sessionScope.errorMessage}">

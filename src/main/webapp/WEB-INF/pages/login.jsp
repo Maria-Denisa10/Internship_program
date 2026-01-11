@@ -26,7 +26,7 @@
                         </div>
                         <div class="mb-3">
                             <label>Parolă</label>
-                            <input type="password" name="password"placeholder="Passoword" class="form-control" required>
+                            <input type="password" name="password"placeholder="Password" class="form-control" required>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Autentificare</button>
                     </form>

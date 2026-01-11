@@ -24,6 +24,17 @@
 
                     <%-- 1. SECȚIUNE VIZUALIZARE (Apare prima dată) --%>
                 <div id="viewSection">
+
+                    <!-- POZA DE PROFIL -->
+                    <div class="text-center mb-4">
+                        <img
+                                src="${pageContext.request.contextPath}/ProfileImageServlet"
+                                alt="Poză de profil"
+                                style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:3px solid #0d6efd;"
+                        />
+                        <div class="small text-muted mt-2">Poză de profil</div>
+                    </div>
+
                     <div class="row mb-3">
                         <div class="col-sm-4 text-muted fw-bold">Utilizator:</div>
                         <div class="col-sm-8">${user.username}</div>
@@ -66,6 +77,30 @@
 
                     <%-- 2. SECȚIUNE EDITARE (Ascunsă implicit) --%>
                 <div id="editSection" style="display: none;">
+
+                    <!-- UPLOAD POZĂ DE PROFIL -->
+                    <form action="${pageContext.request.contextPath}/ProfileImageServlet"
+                          method="POST"
+                          enctype="multipart/form-data"
+                          class="mb-4">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Poză de profil:</label>
+                            <input type="file"
+                                   name="profileImage"
+                                   class="form-control"
+                                   accept="image/png, image/jpeg, image/webp"
+                                   required>
+                            <div class="form-text">Formate acceptate: JPG, PNG, WebP (max 5MB)</div>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-image"></i> Salvează poza
+                            </button>
+                        </div>
+                    </form>
+
                     <form action="${pageContext.request.contextPath}/AccountServlet" method="POST" enctype="multipart/form-data">
 
                         <div class="mb-3">
