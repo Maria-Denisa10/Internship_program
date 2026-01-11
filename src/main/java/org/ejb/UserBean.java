@@ -27,12 +27,11 @@ public class UserBean {
                     user.getMedieAn1(), user.getMedieAn2(),
                     user.getMedieAn3(), user.getMedieAn4());
         } catch (NoResultException e) {
-            return null; // Utilizatorul nu există
+            return null;
         }
     }
 
     public List<UserDto> findAllUsers() {
-        // Creăm interogarea pentru a lua toți utilizatorii din baza de date
         return entityManager.createQuery("SELECT u FROM User u", User.class)
                 .getResultList()
                 .stream()
@@ -64,11 +63,28 @@ public class UserBean {
                 user.setMedieAn2(m2);
                 user.setMedieAn3(m3);
                 user.setMedieAn4(m4);
-                // Nu e nevoie de manual flush de obicei, dar e safe aici
                 entityManager.flush();
             }
         } catch (NoResultException e) {
-            // Loghează faptul că nu s-a putut face update
         }
     }
+    public List<Object[]> getAllImportedStudents() {
+        return entityManager.createNativeQuery("SELECT nume, email, parola FROM import_excel_studenti").getResultList();
+    }
+    public void importStudent(String nume, String email, String parola) {
+        try {
+            entityManager.createNativeQuery(
+                            "INSERT INTO import_excel_studenti (nume, email, parola) VALUES (?, ?, ?)")
+                    .setParameter(1, nume)
+                    .setParameter(2, email)
+                    .setParameter(3, parola)
+                    .executeUpdate();
+
+            System.out.println("Salvat în noul tabel: " + email);
+        } catch (Exception e) {
+            System.err.println("Eroare la inserare: " + e.getMessage());
+        }
+
+    }
+
 }

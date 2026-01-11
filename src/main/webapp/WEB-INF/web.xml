@@ -21,6 +21,7 @@
             <url-pattern>/JobServlet</url-pattern>
             <url-pattern>/UsersServlet</url-pattern>
             <url-pattern>/JobApprovalServlet</url-pattern>
+            <url-pattern>/ImportUsersServlet</url-pattern>
         </web-resource-collection>
         <auth-constraint>
             <role-name>STUDENT</role-name>

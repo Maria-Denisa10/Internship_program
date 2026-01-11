@@ -48,12 +48,18 @@
                             </li>
                         </c:if>
 
-                        <%-- 2. SECȚIUNEA EXCLUSIVĂ PENTRU DEPARTAMENT (Vede doar Joburi de Aprobare) --%>
                         <c:if test="${pageContext.request.isUserInRole('DEPARTAMENT')}">
+                            <%-- Link Joburi --%>
                             <li class="nav-item">
                                 <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? 'active' : ''}"
                                    href="${pageContext.request.contextPath}/JobApprovalServlet">
                                     <i class="fas fa-briefcase me-1"></i> Joburi
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('ImportUsersServlet') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/ImportUsersServlet">
+                                    <i class="fas fa-file-import me-1"></i> Import Studenți
                                 </a>
                             </li>
                         </c:if>
@@ -66,6 +72,7 @@
                         </li>
                     </c:if>
                 </ul>
+
 
                 <ul class="navbar-nav">
                     <li class="nav-item">
