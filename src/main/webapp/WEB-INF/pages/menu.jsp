@@ -2,16 +2,13 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 
 <header>
-
     <nav class="navbar navbar-expand-md navbar-dark fixed-top shadow-sm" style="background-color:#0B2F63;">
         <div class="container-fluid">
 
-            <a class="navbar-brand" href="<c:url value='/'/>">
-                <img src="<c:url value='/resources/img/ulbs_logo.png'/>"
-                     alt="ULBS Logo"
-                     style="height: 35px; width: auto;">
+            <div class="navbar-brand">
+                <img src="<c:url value='/resources/img/ulbs_logo.png'/>" alt="ULBS Logo" style="height: 35px; width: auto;">
                 ULBS SIBIU
-            </a>
+            </div>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
                     aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
@@ -21,39 +18,53 @@
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav me-auto mb-2 mb-md-0">
                     <c:if test="${pageContext.request.userPrincipal != null}">
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/UsersServlet') ? 'active' : ''}"
-                               href="${pageContext.request.contextPath}/UsersServlet">
-                                <i class="fas fa-users me-1"></i> Utilizatori
-                            </a>
-                        </li>
+
+                        <c:if test="${!pageContext.request.isUserInRole('DEPARTAMENT')}">
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/UsersServlet') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/UsersServlet">
+                                    <i class="fas fa-users me-1"></i> Utilizatori
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/dashboard.jsp') ? ' active' : ''}"
+                                   href="${pageContext.request.contextPath}/JobServlet">
+                                    <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? ' active' : ''}"
+                                   href="${pageContext.request.contextPath}/JobApprovalServlet">
+                                    <i class="fas fa-check-circle me-1"></i> Joburi
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/AccountServlet') ? ' active' : ''}"
+                                   href="${pageContext.request.contextPath}/AccountServlet">
+                                    <i class="fas fa-user-circle me-1"></i> My Account
+                                </a>
+                            </li>
+                        </c:if>
+
+                        <%-- 2. SECȚIUNEA EXCLUSIVĂ PENTRU DEPARTAMENT (Vede doar Joburi de Aprobare) --%>
+                        <c:if test="${pageContext.request.isUserInRole('DEPARTAMENT')}">
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/JobApprovalServlet">
+                                    <i class="fas fa-briefcase me-1"></i> Joburi
+                                </a>
+                            </li>
+                        </c:if>
 
                         <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/dashboard.jsp') ? ' active' : ''}"
-                               href="${pageContext.request.contextPath}/JobServlet">
-                                <i class="fas fa-tachometer-alt me-1"></i> Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? ' active' : ''}"
-                               href="${pageContext.request.contextPath}/JobApprovalServlet">
-                                <i class="fas fa-check-circle me-1"></i> Joburi
-                            </a>
-                        </li>
-
-                        <%-- Added My Account link --%>
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.endsWith('/AccountServlet') ? ' active' : ''}"
-                               href="${pageContext.request.contextPath}/AccountServlet">
-                                <i class="fas fa-user-circle me-1"></i> My Account
+                            <a class="nav-link ${pageContext.request.requestURI.contains('GradesServlet') ? 'active' : ''}"
+                               href="${pageContext.request.contextPath}/GradesServlet">
+                                <i class="fas fa-star me-1"></i> Note Studenti
                             </a>
                         </li>
                     </c:if>
-                    <li class="nav-item">
-                        <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
-                            <i class="fas fa-star me-1"></i> Note Studenti
-                        </a>
-                    </li>
                 </ul>
 
                 <ul class="navbar-nav">

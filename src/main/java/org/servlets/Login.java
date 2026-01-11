@@ -5,7 +5,6 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-
 import java.io.IOException;
 
 @WebServlet(name = "Login", value = "/Login")
@@ -16,7 +15,11 @@ public class Login extends HttpServlet {
             throws ServletException, IOException {
 
         if (request.getUserPrincipal() != null) {
-            response.sendRedirect(request.getContextPath() + "/JobServlet");
+            if (request.isUserInRole("DEPARTAMENT")) {
+                response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
+            } else {
+                response.sendRedirect(request.getContextPath() + "/JobServlet");
+            }
         } else {
             request.getRequestDispatcher("/WEB-INF/pages/login.jsp")
                     .forward(request, response);
@@ -33,14 +36,11 @@ public class Login extends HttpServlet {
         try {
             request.login(emailInput, pass);
 
-            // Ajustăm verificările de rol bazate pe email
-            if (emailInput.contains("@admin")) {
-                // response.sendRedirect(...)
-            } else if (emailInput.endsWith("@ulbsibiu.ro")) { // Exemplu domeniu student
-                // response.sendRedirect(...)
+            if (request.isUserInRole("DEPARTAMENT")) {
+                response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
+            } else {
+                response.sendRedirect(request.getContextPath() + "/JobServlet");
             }
-
-            response.sendRedirect(request.getContextPath() + "/JobServlet");
 
         } catch (ServletException e) {
             request.setAttribute("error", "Email sau parolă incorectă");
