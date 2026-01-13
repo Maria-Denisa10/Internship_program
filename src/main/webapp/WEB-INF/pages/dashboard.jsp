@@ -5,9 +5,13 @@
     <div class="container mt-4">
         <div class="d-flex justify-content-between mb-4">
             <h2>Posturi pentru practica</h2>
-            <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#createJobModal">
-                <i class="fas fa-plus-circle"></i> Create Job Practica
-            </button>
+
+            <c:if test="${pageContext.request.isUserInRole('COMPANIE') || pageContext.request.isUserInRole('DEPARTAMENT')}">
+                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#createJobModal">
+                    <i class="fas fa-plus-circle"></i> Create Job Practica
+                </button>
+            </c:if>
+
         </div>
 
         <div class="row">
@@ -23,17 +27,26 @@
                             <p>${job.descriere}</p>
                             <span class="badge bg-secondary">Locuri: ${job.numarLocuri}</span>
                         </div>
-                        <div class="card-footer bg-transparent border-top-0">
-                            <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
-                               class="btn btn-outline-primary w-100 mb-2">
-                                Apply Now
-                            </a>
 
-                            <a href="${pageContext.request.contextPath}/ApplicantsServlet"
-                               class="btn btn-outline-dark w-100">
-                                View Applicants
-                            </a>
+
+                        <div class="card-footer bg-transparent border-top-0">
+                                <%-- Studenții pot aplica --%>
+                            <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
+                                <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
+                                   class="btn btn-outline-primary w-100 mb-2">
+                                    Apply Now
+                                </a>
+                            </c:if>
+
+                                <%-- Companiile și Departamentul pot vedea cine a aplicat --%>
+                            <c:if test="${pageContext.request.isUserInRole('COMPANIE') }">
+                                <a href="${pageContext.request.contextPath}/ApplicantsServlet?jobId=${job.id}"
+                                   class="btn btn-outline-dark w-100">
+                                    View Applicants
+                                </a>
+                            </c:if>
                         </div>
+
                     </div>
                 </div>
             </c:forEach>

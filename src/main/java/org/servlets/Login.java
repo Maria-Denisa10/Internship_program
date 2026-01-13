@@ -37,7 +37,7 @@ public class Login extends HttpServlet {
             redirectUserByRole(request, response);
 
         } catch (ServletException e) {
-            request.setAttribute("error", "Email sau parolă incorectă");
+            request.setAttribute("error", "Email sau parola incorecta");
             request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
         }
     }
@@ -51,13 +51,13 @@ public class Login extends HttpServlet {
         if (request.isUserInRole("DEPARTAMENT")) {
             response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
         } else if (request.isUserInRole("COMPANIE")) {
-            response.sendRedirect(request.getContextPath() + "/CompanyDashboardServlet");
+            response.sendRedirect(request.getContextPath() + "/AllJobsServlet");
         } else if (request.isUserInRole("STUDENT")) {
             response.sendRedirect(request.getContextPath() + "/JobServlet");
 
         } else {
-            // Implicit pentru STUDENT sau alte roluri
-            response.sendRedirect(request.getContextPath() + "/JobServlet");
+            // Implicit pentru STUDENT
+            response.sendRedirect(request.getContextPath() + "/Login");
         }
     }
 }

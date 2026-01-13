@@ -37,6 +37,18 @@
                                 </a>
                             </li>
 
+                            <li class="nav-item">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/AllJobsServlet">
+                                    <i class="fas fa-history me-1"></i> Joburi
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
+                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                </a>
+                            </li>
+
                         </c:if>
 
 
@@ -62,6 +74,11 @@
                                     <i class="fas fa-users-cog me-1"></i> Gestiune Utilizatori
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
+                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                </a>
+                            </li>
                         </c:if>
 
                     </c:if>
@@ -77,7 +94,7 @@
                             </c:when>
                             <c:otherwise>
                                 <span class="navbar-text me-3 text-light">
-                                    Bună, <strong>${pageContext.request.remoteUser}</strong>
+                                     <strong>${pageContext.request.remoteUser}</strong>
                                 </span>
                                 <a class="btn btn-sm btn-danger" href="${pageContext.request.contextPath}/Logout">
                                     <i class="fas fa-sign-out-alt"></i> Logout

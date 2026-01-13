@@ -25,7 +25,7 @@
                             <input type="text" name="email" class="form-control" placeholder="Email" required>
                         </div>
                         <div class="mb-3">
-                            <label>Parolă</label>
+                            <label>Parola</label>
                             <input type="password" name="password"placeholder="Password" class="form-control" required>
                         </div>
                         <button type="submit" class="btn btn-primary w-100">Autentificare</button>

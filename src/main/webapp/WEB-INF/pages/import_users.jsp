@@ -44,7 +44,7 @@
                 </div>
                 <div>
                     <h2 class="mb-0 text-dark font-weight-bold">Gestionare Import Studenți</h2>
-                    <p class="text-muted mb-0">Încărcare date departament în baza de date locală</p>
+                    <p class="text-muted mb-0">Încarcare date departament in baza de date locala</p>
                 </div>
             </div>
 
