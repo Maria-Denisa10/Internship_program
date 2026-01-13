@@ -2,6 +2,8 @@ package org.servlets;
 
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.HttpConstraint;
+import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -9,7 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.ejb.JobBean;
 
 import java.io.IOException;
-
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTAMENT"}))
 @WebServlet(name = "JobApprovalServlet", value = "/JobApprovalServlet")
 public class JobApprovalServlet extends HttpServlet {
     @EJB

@@ -14,12 +14,9 @@ public class Login extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // Dacă utilizatorul este deja logat, îl trimitem direct la pagina corespunzătoare rolului
         if (request.getUserPrincipal() != null) {
-            if (request.isUserInRole("DEPARTAMENT")) {
-                response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
-            } else {
-                response.sendRedirect(request.getContextPath() + "/JobServlet");
-            }
+            redirectUserByRole(request, response);
         } else {
             request.getRequestDispatcher("/WEB-INF/pages/login.jsp")
                     .forward(request, response);
@@ -36,15 +33,31 @@ public class Login extends HttpServlet {
         try {
             request.login(emailInput, pass);
 
-            if (request.isUserInRole("DEPARTAMENT")) {
-                response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
-            } else {
-                response.sendRedirect(request.getContextPath() + "/JobServlet");
-            }
+            // După login reușit, redirecționăm în funcție de rol
+            redirectUserByRole(request, response);
 
         } catch (ServletException e) {
             request.setAttribute("error", "Email sau parolă incorectă");
             request.getRequestDispatcher("/WEB-INF/pages/login.jsp").forward(request, response);
+        }
+    }
+
+    /**
+     * Metodă helper pentru a gestiona logica de redirecționare în funcție de permisiuni.
+     */
+    private void redirectUserByRole(HttpServletRequest request, HttpServletResponse response)
+            throws IOException {
+
+        if (request.isUserInRole("DEPARTAMENT")) {
+            response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
+        } else if (request.isUserInRole("COMPANIE")) {
+            response.sendRedirect(request.getContextPath() + "/CompanyDashboardServlet");
+        } else if (request.isUserInRole("STUDENT")) {
+            response.sendRedirect(request.getContextPath() + "/JobServlet");
+
+        } else {
+            // Implicit pentru STUDENT sau alte roluri
+            response.sendRedirect(request.getContextPath() + "/JobServlet");
         }
     }
 }

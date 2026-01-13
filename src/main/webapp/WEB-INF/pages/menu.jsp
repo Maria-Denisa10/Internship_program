@@ -1,89 +1,85 @@
-<%@page contentType="text/html" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-
 <header>
-    <nav class="navbar navbar-expand-md navbar-dark fixed-top shadow-sm" style="background-color:#0B2F63;">
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark shadow">
         <div class="container-fluid">
+            <a class="navbar-brand" href="${pageContext.request.contextPath}/">
+                <i class="fas fa-graduation-cap me-2"></i>Intership ULBS
+            </a>
 
-            <div class="navbar-brand">
-                <img src="<c:url value='/resources/img/ulbs_logo.png'/>" alt="ULBS Logo" style="height: 35px; width: auto;">
-                ULBS SIBIU
-            </div>
-
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
-                    aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarCollapse">
                 <ul class="navbar-nav me-auto mb-2 mb-md-0">
-                    <c:if test="${pageContext.request.userPrincipal != null}">
 
-                        <c:if test="${!pageContext.request.isUserInRole('DEPARTAMENT')}">
-                            <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/UsersServlet') ? 'active' : ''}"
-                                   href="${pageContext.request.contextPath}/UsersServlet">
-                                    <i class="fas fa-users me-1"></i> Utilizatori
-                                </a>
-                            </li>
+                    <c:if test="${pageContext.request.remoteUser != null}">
 
+                        <%-- 1. STUDENT --%>
+                        <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
                             <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/dashboard.jsp') ? ' active' : ''}"
-                                   href="${pageContext.request.contextPath}/JobServlet">
-                                    <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+                                <a class="nav-link" href="${pageContext.request.contextPath}/AccountServlet">
+                                    <i class="fas fa-user-circle me-1"></i> Profilul Meu (CV)
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? ' active' : ''}"
-                                   href="${pageContext.request.contextPath}/JobApprovalServlet">
-                                    <i class="fas fa-check-circle me-1"></i> Joburi
-                                </a>
-                            </li>
-
-                            <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.endsWith('/AccountServlet') ? ' active' : ''}"
-                                   href="${pageContext.request.contextPath}/AccountServlet">
-                                    <i class="fas fa-user-circle me-1"></i> My Account
+                                <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
+                                    <i class="fas fa-list-ul me-1"></i> Lista Joburi
                                 </a>
                             </li>
                         </c:if>
 
+                        <%-- 2. COMPANIE --%>
+                        <c:if test="${pageContext.request.isUserInRole('COMPANIE')}">
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="${pageContext.request.contextPath}/CompanyDashboardServlet">
+                                    <i class="fas fa-building me-1"></i> Dashboard Companie
+                                </a>
+                            </li>
+
+                        </c:if>
+
+                        <%-- 3. DEPARTAMENT --%>
                         <c:if test="${pageContext.request.isUserInRole('DEPARTAMENT')}">
-                            <%-- Link Joburi --%>
                             <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.contains('JobApprovalServlet') ? 'active' : ''}"
-                                   href="${pageContext.request.contextPath}/JobApprovalServlet">
-                                    <i class="fas fa-briefcase me-1"></i> Joburi
+                                <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
+                                    <i class="fas fa-list-ul me-1"></i> Lista Joburi
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.contains('ImportUsersServlet') ? 'active' : ''}"
-                                   href="${pageContext.request.contextPath}/ImportUsersServlet">
-                                    <i class="fas fa-file-import me-1"></i> Import Studenți
+                                <a class="nav-link text-warning" href="${pageContext.request.contextPath}/JobApprovalServlet">
+                                    <i class="fas fa-check-double me-1"></i> Aprobari Joburi
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" href="${pageContext.request.contextPath}/ImportUsersServlet">
+                                    <i class="fas fa-file-import me-1"></i> Import Studenti (CSV)
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/UsersServlet">
+                                    <i class="fas fa-users-cog me-1"></i> Gestiune Utilizatori
                                 </a>
                             </li>
                         </c:if>
 
-                        <li class="nav-item">
-                            <a class="nav-link ${pageContext.request.requestURI.contains('GradesServlet') ? 'active' : ''}"
-                               href="${pageContext.request.contextPath}/GradesServlet">
-                                <i class="fas fa-star me-1"></i> Note Studenti
-                            </a>
-                        </li>
                     </c:if>
                 </ul>
-
 
                 <ul class="navbar-nav">
                     <li class="nav-item">
                         <c:choose>
-                            <c:when test="${pageContext.request.userPrincipal == null}">
-                                <a class="nav-link btn btn-outline-light px-3" href="${pageContext.request.contextPath}/Login">Login</a>
+                            <c:when test="${pageContext.request.remoteUser == null}">
+                                <a class="nav-link btn btn-outline-light px-3" href="${pageContext.request.contextPath}/Login">
+                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                </a>
                             </c:when>
                             <c:otherwise>
-                                <a class="nav-link text-white" href="${pageContext.request.contextPath}/Logout">
-                                    <i class="fas fa-sign-out-alt me-1"></i>
-                                        ${pageContext.request.userPrincipal.name} (Logout)
+                                <span class="navbar-text me-3 text-light">
+                                    Bună, <strong>${pageContext.request.remoteUser}</strong>
+                                </span>
+                                <a class="btn btn-sm btn-danger" href="${pageContext.request.contextPath}/Logout">
+                                    <i class="fas fa-sign-out-alt"></i> Logout
                                 </a>
                             </c:otherwise>
                         </c:choose>

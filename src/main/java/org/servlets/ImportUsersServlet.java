@@ -2,7 +2,9 @@ package org.servlets;
 
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.HttpConstraint;
 import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -15,6 +17,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTAMENT"}))
 @WebServlet(name = "ImportUsersServlet", value = "/ImportUsersServlet")
 @MultipartConfig
 public class ImportUsersServlet extends HttpServlet {

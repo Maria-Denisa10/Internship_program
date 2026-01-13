@@ -1,6 +1,8 @@
 package org.servlets;
 
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.HttpConstraint;
+import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -10,7 +12,8 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-@WebServlet(name = "CompanyDashboardServlet", value = "/company-dashboard")
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"COMPANIE"}))
+@WebServlet(name = "CompanyDashboardServlet", value = "/CompanyDashboardServlet")
 public class CompanyDashboardServlet extends HttpServlet {
 
     @Override

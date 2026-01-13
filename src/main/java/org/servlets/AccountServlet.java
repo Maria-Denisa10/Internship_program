@@ -2,7 +2,9 @@ package org.servlets;
 
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.annotation.HttpConstraint;
 import jakarta.servlet.annotation.MultipartConfig;
+import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,6 +19,7 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"STUDENT"}))
 @WebServlet(name = "AccountServlet", value = "/AccountServlet")
 @MultipartConfig(
         fileSizeThreshold = 1024 * 1024, // 1MB
