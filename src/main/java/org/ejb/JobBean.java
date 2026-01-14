@@ -6,9 +6,12 @@ import jakarta.persistence.PersistenceContext;
 import org.common.ApplicantDto;
 import org.common.JobApplicantsDto;
 import org.common.JobDto;
+import org.common.MesajDto;
 import org.entities.JobPractica;
 import org.entities.Candidatura;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -146,6 +149,50 @@ public class JobBean {
         if (c != null) {
             c.setNota(nota);
             em.merge(c); // Salvează modificarea în baza de date
+        }
+    }
+
+
+    public void trimiteMesaj(String expeditor, String destinatar, String titlu, String continut) {
+        // Corecție: Declarația trebuie să fie 'Mesaj mesaj = new Mesaj();'
+        org.entities.Mesaj mesaj = new org.entities.Mesaj();
+
+        mesaj.setExpeditorEmail(expeditor);
+        mesaj.setDestinatarEmail(destinatar);
+        mesaj.setTitlu(titlu);
+        mesaj.setContinut(continut);
+        mesaj.setDataTrimitere(LocalDateTime.now());
+
+        // Acum variabila 'mesaj' este sigur inițializată
+        em.persist(mesaj);
+    }
+
+    public List<MesajDto> getMesajePentruUtilizator(String emailDestinatar) {
+        try {
+            // 1. Executăm interogarea JPQL pentru a lua entitățile Mesaj
+            List<org.entities.Mesaj> mesajeEntitate = em.createQuery(
+                            "SELECT m FROM Mesaj m WHERE m.destinatarEmail = :email ORDER BY " +
+                                    "m.dataTrimitere DESC", org.entities.Mesaj.class)
+                    .setParameter("email", emailDestinatar)
+                    .getResultList();
+
+            // 2. Mapăm lista de Entități în lista de DTO-uri
+            List<MesajDto> mesajeDto = new ArrayList<>();
+            for (org.entities.Mesaj m : mesajeEntitate) {
+                mesajeDto.add(new MesajDto(
+                        m.getId(),
+                        m.getExpeditorEmail(),
+                        m.getDestinatarEmail(),
+                        m.getTitlu(),
+                        m.getContinut(),
+                        m.getDataTrimitere()
+                ));
+            }
+
+            return mesajeDto;
+        } catch (Exception e) {
+            // În caz de eroare, returnăm o listă goală pentru a nu crăpa interfața
+            return new ArrayList<>();
         }
     }
 }

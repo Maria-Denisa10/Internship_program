@@ -63,17 +63,53 @@
                                                     <i class="fas fa-file-pdf me-1"></i> Vezi CV
                                                 </a>
                                             </c:if>
-                                        </td>
+
                                         <td class="text-end pe-4">
-                                            <c:if test="${a.status == 'PENDING' or empty a.status}">
-                                                <form action="${pageContext.request.contextPath}/ApplicantsServlet" method="POST" class="d-inline">
-                                                    <input type="hidden" name="applicationId" value="${a.applicationId}">
-                                                    <button type="submit" name="action" value="ACCEPT" class="btn btn-success btn-sm px-3 rounded-pill shadow-sm">Accept</button>
-                                                    <button type="submit" name="action" value="REJECT" class="btn btn-outline-danger btn-sm px-3 rounded-pill">Reject</button>
-                                                </form>
-                                            </c:if>
+                                                <%-- BUTON: Deschide formularul de trimitere mesaj --%>
+                                            <button type="button" class="btn btn-outline-primary btn-sm px-3 rounded-pill me-2 shadow-sm"
+                                                    data-bs-toggle="modal" data-bs-target="#messageModal${a.applicationId}">
+                                                <i class="fas fa-comment-dots me-1"></i> Mesaj
+                                            </button>
+
+                                                    <c:if test="${a.status == 'PENDING' or empty a.status}">
+                                                        <form action="${pageContext.request.contextPath}/ApplicantsServlet" method="POST" class="d-inline">
+                                                            <input type="hidden" name="applicationId" value="${a.applicationId}">
+                                                            <button type="submit" name="action" value="ACCEPT" class="btn btn-success btn-sm px-3 rounded-pill shadow-sm">Accept</button>
+                                                            <button type="submit" name="action" value="REJECT" class="btn btn-outline-danger btn-sm px-3 rounded-pill">Reject</button>
+                                                        </form>
+                                                    </c:if>
+
+                                            <div class="modal fade" id="messageModal${a.applicationId}" tabindex="-1" aria-hidden="true" style="text-align: left;">
+                                                <div class="modal-dialog modal-dialog-centered">
+                                                    <div class="modal-content border-0 shadow">
+                                                        <div class="modal-header bg-primary text-white">
+                                                            <h5 class="modal-title fw-bold"><i class="fas fa-paper-plane me-2"></i>Mesaj nou către ${a.numeStudent}</h5>
+                                                            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                                                        </div>
+                                                        <form action="${pageContext.request.contextPath}/SendMessageServlet" method="POST">
+                                                            <input type="hidden" name="sursa" value="applicants">
+                                                            <div class="modal-body p-4">
+                                                                    <%-- Date ascunse: Destinatarul este Studentul --%>
+                                                                <input type="hidden" name="destinatarEmail" value="${a.emailStudent}">
+
+                                                                <div class="mb-3">
+                                                                    <label class="form-label fw-bold text-dark">Subiect</label>
+                                                                    <input type="text" name="titlu" class="form-control" placeholder="Ex: Detalii interviu" required>
+                                                                </div>
+                                                                <div class="mb-3">
+                                                                    <label class="form-label fw-bold text-dark">Mesaj</label>
+                                                                    <textarea name="continut" class="form-control" rows="5" placeholder="Scrie mesajul tău..." required></textarea>
+                                                                </div>
+                                                            </div>
+                                                            <div class="modal-footer bg-light">
+                                                                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Anulează</button>
+                                                                <button type="submit" class="btn btn-primary rounded-pill px-4">Trimite Mesaj</button>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </td>
-                                    </tr>
                                 </c:forEach>
                                 </tbody>
                             </table>
