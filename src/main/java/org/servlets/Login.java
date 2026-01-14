@@ -33,8 +33,10 @@ public class Login extends HttpServlet {
         try {
             request.login(emailInput, pass);
 
+
             // După login reușit, redirecționăm în funcție de rol
             redirectUserByRole(request, response);
+
 
         } catch (ServletException e) {
             request.setAttribute("error", "Email sau parola incorecta");
@@ -49,7 +51,7 @@ public class Login extends HttpServlet {
             throws IOException {
 
         if (request.isUserInRole("DEPARTAMENT")) {
-            response.sendRedirect(request.getContextPath() + "/JobApprovalServlet");
+            response.sendRedirect(request.getContextPath() + "/MyAccount");
         } else if (request.isUserInRole("COMPANIE")) {
             response.sendRedirect(request.getContextPath() + "/AllJobsServlet");
         } else if (request.isUserInRole("STUDENT")) {

@@ -69,9 +69,22 @@
                                     <i class="fas fa-file-import me-1"></i> Import Studenti (CSV)
                                 </a>
                             </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link text-info" href="${pageContext.request.contextPath}/UnassignedStudentsServlet">
+                                    <i class="fas fa-user-clock me-1"></i> Studenti fara Job
+                                </a>
+                            </li>
+
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/UsersServlet">
                                     <i class="fas fa-users-cog me-1"></i> Gestiune Utilizatori
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('MyAccount') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/MyAccount">
+                                    <i class="fas fa-user-cog me-1"></i> My Account
                                 </a>
                             </li>
                             <li class="nav-item">
