@@ -62,12 +62,21 @@
 
                     <div class="alert alert-warning border-0 shadow-sm mb-4">
                         <i class="fas fa-exclamation-triangle me-2"></i>
-                        <strong>Configurație Fișier:</strong> Salvați din Excel ca <strong>CSV (Comma Delimited)</strong>.
+
+                        <strong>Configurație Fișier:</strong>
+                        Salvați din Excel ca <strong>CSV (Comma Delimited)</strong>.
+
                         Începeți direct cu datele (<u>fără rând de antet</u>).
                         <br>Coloane necesare (1:1 cu tabelul SQL):
                         <span class="badge bg-dark">Nume</span>
                         <span class="badge bg-dark">Email</span>
-                        <span class="badge bg-dark">Parolă</span>.
+                        <span class="badge bg-dark">Parolă</span>
+                        <span class="badge bg-secondary">MedieAn1</span>
+                        <span class="badge bg-secondary">MedieAn2</span>
+                        <span class="badge bg-secondary">MedieAn3</span>
+                        <span class="badge bg-secondary">MedieAn4</span>
+                        <small class="text-muted d-block mt-2">* Mediile sunt opționale (dacă lipsesc, se salvează gol).</small>
+
                     </div>
 
                     <form action="${pageContext.request.contextPath}/ImportUsersServlet" method="POST" enctype="multipart/form-data">
@@ -95,7 +104,8 @@
                     <div class="alert alert-info border-0 shadow-sm mb-4">
                         <i class="fas fa-info-circle me-2"></i>
                         Sistemul a mapat coloanele: <span class="badge bg-secondary">Nume</span>, <span class="badge bg-secondary">Email</span> și <span class="badge bg-secondary">Parolă</span>.
-                        <br><small class="text-muted">* Datele au fost salvate în tabelul de import: <strong>import_excel_studenti</strong>.</small>
+                        <br><small class="text-muted">* Datele au fost salvate direct în tabelul <strong>users</strong>.</small>
+
                     </div>
 
                     <div class="table-responsive">
@@ -112,15 +122,16 @@
                             <c:forEach var="user" items="${importedUsers}" varStatus="status">
                                 <tr>
                                     <td class="text-center text-muted fw-bold">${status.count}</td>
-                                    <td><i class="fas fa-user-circle me-2 text-primary opacity-75"></i>${user[0]}</td>
-                                    <td><code>${user[1]}</code></td>
+                                    <td><i class="fas fa-user-circle me-2 text-primary opacity-75"></i>${user.username}</td>
+                                    <td><code>${user.email}</code></td>
                                     <td class="text-center">
-                                            <span class="badge bg-success-soft text-success border border-success px-3 py-2">
-                                                <i class="fas fa-check-circle me-1"></i> Salvat în import_excel_studenti
-                                            </span>
+                                      <span class="badge bg-success-soft text-success border border-success px-3 py-2">
+                                           <i class="fas fa-check-circle me-1"></i> Salvat în users
+                                           </span>
                                     </td>
                                 </tr>
                             </c:forEach>
+
                             </tbody>
                         </table>
                     </div>

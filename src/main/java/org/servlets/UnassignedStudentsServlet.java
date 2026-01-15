@@ -6,7 +6,9 @@ import jakarta.servlet.annotation.HttpConstraint;
 import jakarta.servlet.annotation.ServletSecurity;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.*;
+import org.common.JobDto;
 import org.common.UserDto;
+import org.ejb.JobBean;
 import org.ejb.UserBean;
 import java.io.IOException;
 import java.io.PrintWriter;
@@ -18,11 +20,17 @@ public class UnassignedStudentsServlet extends HttpServlet {
 
     @EJB
     private UserBean userBean;
+    @EJB
+    private JobBean jobBean;
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
-        List<UserDto> students = userBean.getUnassignedImportedStudents();
+        List<UserDto> students = userBean.getUnassignedStudentsFromGroups();
+        request.setAttribute("unassignedStudents", students);
+
+
+        request.setAttribute("departamentJobs", jobBean.getDepartamentJobs());
 
         if ("export".equals(action)) {
             response.setContentType("text/csv; charset=UTF-8");
@@ -54,14 +62,23 @@ public class UnassignedStudentsServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        String email = request.getParameter("email");
-        String nume = request.getParameter("nume");
 
-        if (email != null && nume != null) {
-            userBean.assignToFaculty(email, nume);
+        String[] selectedEmails = request.getParameterValues("selectedEmails");
+        String jobIdStr = request.getParameter("jobId");
+
+        if (selectedEmails == null || selectedEmails.length == 0 || jobIdStr == null || jobIdStr.isEmpty()) {
+            response.sendRedirect(request.getContextPath() + "/UnassignedStudentsServlet?error=select");
+            return;
         }
 
-        // Redirecționăm înapoi la listă cu mesaj de succes
+        Long jobId = Long.parseLong(jobIdStr);
+
+        for (String email : selectedEmails) {
+            userBean.assignStudentToDepartamentJob(email, jobId);
+        }
+
         response.sendRedirect(request.getContextPath() + "/UnassignedStudentsServlet?success=true");
     }
+
+
 }

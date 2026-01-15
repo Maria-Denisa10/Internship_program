@@ -3,13 +3,14 @@ package org.ejb;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+
 import org.common.ApplicantDto;
 import org.common.JobApplicantsDto;
 import org.common.JobDto;
 import org.common.MesajDto;
+
 import org.entities.JobPractica;
 import org.entities.Candidatura;
-import org.entities.Mesaj;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -39,12 +40,22 @@ public class JobBean {
     }
 
     public List<JobDto> findApprovedJobs() {
-        List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j WHERE j.status = 'ACCEPTED'", JobPractica.class)
+        List<JobPractica> entities = em.createQuery(
+                        "SELECT j FROM JobPractica j WHERE j.status = 'ACCEPTED'",
+                        JobPractica.class)
                 .getResultList();
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
-    public void createJob(String domeniu, String firma, String perioada, String nume, String desc, Integer locuri, String emailCreator) {
+    // ✅ păstrăm semnătura colegului + securitatea lui
+    // ✅ adăugăm logica ta: departament -> ACCEPTED și firma=DEPARTAMENT + trim
+    public void createJob(String domeniu,
+                          String firma,
+                          String perioada,
+                          String nume,
+                          String desc,
+                          Integer locuri,
+                          String emailCreator) {
 
         if (emailCreator == null || emailCreator.isEmpty()) {
             throw new SecurityException("Utilizator neidentificat.");
@@ -59,12 +70,26 @@ public class JobBean {
 
         JobPractica entity = new JobPractica();
         entity.setDomeniu(domeniu);
-        entity.setFirma(firma);
+
+        // firma: dacă e departament, o forțăm "DEPARTAMENT"
+        if (isDepartament) {
+            entity.setFirma("DEPARTAMENT");
+        } else {
+            entity.setFirma(firma != null ? firma.trim() : null);
+        }
+
         entity.setPerioada(perioada);
         entity.setNumePozitie(nume);
         entity.setDescriere(desc);
         entity.setNumarPosturi(locuri);
-        entity.setStatus("PENDING");
+
+        // status: departament ACCEPTED, altfel PENDING
+        if (isDepartament) {
+            entity.setStatus("ACCEPTED");
+        } else {
+            entity.setStatus("PENDING");
+        }
+
         em.persist(entity);
     }
 
@@ -80,6 +105,7 @@ public class JobBean {
         }
     }
 
+    // ✅ varianta TA completă: update candidaturi + update/insert user_groups
     public String updateApplicantStatus(Long applicationId, String newStatus) {
         Candidatura c = em.find(Candidatura.class, applicationId);
         if (c == null) return "Error: Application not found";
@@ -88,20 +114,53 @@ public class JobBean {
             JobPractica job = em.find(JobPractica.class, c.getJobId());
 
             Long acceptedCount = em.createQuery(
-                            "SELECT COUNT(c) FROM Candidatura c WHERE c.jobId = :jId AND c.status = 'ACCEPTED'", Long.class)
+                            "SELECT COUNT(c) FROM Candidatura c WHERE c.jobId = :jId AND c.status = 'ACCEPTED'",
+                            Long.class)
                     .setParameter("jId", c.getJobId())
                     .getSingleResult();
 
-            if (acceptedCount >= job.getNumarPosturi()) {
+            if (job != null && acceptedCount >= job.getNumarPosturi()) {
                 return "LIMIT_REACHED";
             }
         }
 
+        // 1) update candidatura
         c.setStatus(newStatus);
+        em.merge(c);
+        em.flush();
+
+        // 2) update user_groups.status (pentru STUDENT)
+        String emailStudent = c.getEmailStudent();
+        if (emailStudent != null && !emailStudent.trim().isEmpty()) {
+
+            int updated = em.createNativeQuery(
+                            "UPDATE user_groups " +
+                                    "SET status = ? " +
+                                    "WHERE LOWER(TRIM(email)) = LOWER(TRIM(?)) " +
+                                    "AND groupname = ?")
+                    .setParameter(1, newStatus)
+                    .setParameter(2, emailStudent)
+                    .setParameter(3, "STUDENT")
+                    .executeUpdate();
+
+            if (updated == 0) {
+                em.createNativeQuery(
+                                "INSERT INTO user_groups (email, groupname, status) VALUES (?, ?, ?)")
+                        .setParameter(1, emailStudent.trim())
+                        .setParameter(2, "STUDENT")
+                        .setParameter(3, newStatus)
+                        .executeUpdate();
+            }
+        }
+
         return "SUCCESS";
     }
 
+    // ✅ varianta TA: când studentul aplică, trecem status-ul în user_groups la PENDING
     public void createApplication(Long jobId, String nume, String email, String cvName, String mesaj) {
+
+        updateUserGroupStatus(email, "PENDING");
+
         Candidatura application = new Candidatura();
         application.setJobId(jobId);
         application.setNumeStudent(nume);
@@ -110,6 +169,29 @@ public class JobBean {
         application.setMesaj(mesaj);
         application.setStatus("PENDING");
         em.persist(application);
+    }
+
+    // helper (din varianta ta)
+    private void updateUserGroupStatus(String email, String status) {
+        if (email == null || email.trim().isEmpty()) return;
+
+        int updated = em.createNativeQuery(
+                        "UPDATE user_groups SET status = ? " +
+                                "WHERE LOWER(TRIM(email)) = LOWER(TRIM(?)) " +
+                                "AND groupname = ?")
+                .setParameter(1, status)
+                .setParameter(2, email)
+                .setParameter(3, "STUDENT")
+                .executeUpdate();
+
+        if (updated == 0) {
+            em.createNativeQuery(
+                            "INSERT INTO user_groups (email, groupname, status) VALUES (?, ?, ?)")
+                    .setParameter(1, email.trim())
+                    .setParameter(2, "STUDENT")
+                    .setParameter(3, status)
+                    .executeUpdate();
+        }
     }
 
     public List<JobApplicantsDto> findApplicantsGroupedByJob() {
@@ -137,6 +219,15 @@ public class JobBean {
 
             return new JobApplicantsDto(mapToDto(job), applicantDtos);
         }).collect(Collectors.toList());
+    }
+
+    // ✅ metoda ta – folosită în UnassignedStudentsServlet
+    public List<JobPractica> getDepartamentJobs() {
+        return em.createQuery(
+                        "SELECT j FROM JobPractica j WHERE j.firma = :firma",
+                        JobPractica.class)
+                .setParameter("firma", "DEPARTAMENT")
+                .getResultList();
     }
 
     public ApplicantDto findApplicantByApplicationId(Long applicationId) {

@@ -1,83 +1,106 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
 <%@ taglib prefix="t" tagdir="/WEB-INF/tags" %>
 
-<t:pageTemplate pageTitle="Evidență Studenți Fără Job">
+<t:pageTemplate pageTitle="Evidenta Studenti Fara Job">
+
     <div class="container mt-4">
-        <div class="card shadow">
-                <%-- Header Section --%>
-            <div class="card-header bg-danger text-white d-flex justify-content-between align-items-center">
-                <h4 class="mb-0">Studenti nealocati (din lista de import)</h4>
-                <a href="${pageContext.request.contextPath}/UnassignedStudentsServlet?action=export"
-                   class="btn btn-light btn-sm"
-                   title="Descarcă lista în format Excel">
-                    <i class="fas fa-file-download"></i> Descarca Excel
-                </a>
-            </div>
+        <div class="row">
 
-            <div class="card-body">
-                    <%-- Success Message --%>
-                <c:if test="${param.success != null}">
-                    <div class="alert alert-success alert-dismissible fade show" role="alert">
-                        <strong>Succes!</strong> Operațiunea a fost realizată cu succes.
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            <!-- STÂNGA: STUDENȚI -->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">Studenti fara job</h5>
                     </div>
-                </c:if>
 
-                    <%-- Students Table --%>
-                <div class="table-responsive">
-                    <table class="table table-striped table-hover align-middle">
-                        <thead class="table-light">
-                        <tr>
-                            <th scope="col">Nume Student</th>
-                            <th scope="col">Email</th>
-                            <th scope="col" class="text-center">Acțiune</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        <c:forEach var="s" items="${unassignedStudents}">
-                            <tr>
-                                <td><c:out value="${s.username}"/></td>
-                                <td><c:out value="${s.email}"/></td>
-                                <td class="text-center">
-                                    <c:choose>
-                                        <c:when test="${s.description == 'REPARTIZAT_FACULTATE'}">
-                                            <button type="button"
-                                                    class="btn btn-success btn-sm disabled"
-                                                    style="width: 250px;"
-                                                    aria-disabled="true">
-                                                <i class="fas fa-check-circle me-1"></i> Repartizat în cadrul Facultătii
-                                            </button>
-                                        </c:when>
+                    <div class="card-body">
+                        <form action="${pageContext.request.contextPath}/UnassignedStudentsServlet" method="POST">
 
-                                        <c:otherwise>
-                                            <form action="${pageContext.request.contextPath}/UnassignedStudentsServlet" method="POST" class="m-0">
-                                                <input type="hidden" name="email" value="<c:out value='${s.email}'/>">
-                                                <input type="hidden" name="nume" value="<c:out value='${s.username}'/>">
-                                                <button type="submit"
-                                                        class="btn btn-warning btn-sm"
-                                                        style="width: 250px;"
-                                                        title="Repartizează acest student la facultate">
-                                                    <i class="fas fa-university me-1"></i> Repartizează la Facultate
-                                                </button>
-                                            </form>
-                                        </c:otherwise>
-                                    </c:choose>
-                                </td>
-                            </tr>
-                        </c:forEach>
+                            <c:if test="${empty unassignedStudents}">
+                                <div class="text-muted text-center py-4">
+                                    Nu există studenți nerepartizați.
+                                </div>
+                            </c:if>
 
-                        <c:if test="${empty unassignedStudents}">
-                            <tr>
-                                <td colspan="3" class="text-center text-muted py-4">
-                                    <i class="fas fa-info-circle me-1"></i> Toti studentii importati au fost deja acceptati de firme sau repartizati.
-                                </td>
-                            </tr>
-                        </c:if>
-                        </tbody>
-                    </table>
+                            <c:if test="${not empty unassignedStudents}">
+                                <div class="table-responsive">
+                                    <table class="table table-striped align-middle">
+                                        <thead>
+                                        <tr>
+                                            <th style="width:40px;"></th>
+                                            <th>Nume</th>
+                                            <th>Email</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <c:forEach var="s" items="${unassignedStudents}">
+                                            <tr>
+                                                <td class="text-center">
+                                                    <input type="checkbox"
+                                                           name="selectedEmails"
+                                                           value="${s.email}">
+                                                </td>
+                                                <td>${s.username}</td>
+                                                <td>${s.email}</td>
+                                            </tr>
+                                        </c:forEach>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </c:if>
+
+                            <!-- DREAPTA: JOBURI DEPARTAMENT -->
+                            <div class="card mt-4 shadow-sm">
+                                <div class="card-header bg-dark text-white">
+                                    <h6 class="mb-0">Joburi Departament</h6>
+                                </div>
+                                <div class="card-body">
+
+                                    <c:if test="${empty departamentJobs}">
+                                        <div class="text-muted text-center py-3">
+                                            Nu există joburi cu firma = "DEPARTAMENT".
+                                        </div>
+                                    </c:if>
+
+                                    <c:if test="${not empty departamentJobs}">
+                                        <select name="jobId" class="form-select" required>
+                                            <option value="" disabled selected>Alege un job...</option>
+                                            <c:forEach var="j" items="${departamentJobs}">
+                                                <option value="${j.id}">
+                                                        ${j.numePozitie} | Domeniu: ${j.domeniu} | Perioada: ${j.perioada}
+                                                </option>
+                                            </c:forEach>
+                                        </select>
+                                    </c:if>
+
+                                    <div class="d-grid mt-3">
+                                        <button type="submit" class="btn btn-success">
+                                            Aloca studentii selectati
+                                        </button>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </form>
+                    </div>
                 </div>
             </div>
+
+            <!-- DREAPTA: (opțional) poți pune aici o previzualizare / listă repartizări -->
+            <div class="col-lg-6">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">Info</h5>
+                    </div>
+                    <div class="card-body text-muted">
+                        Selecteaza studenti din stanga, alege un job de departament, apoi apasa, Aloca.
+                        Se vor introduce in tabela <strong>repartizari_departament</strong>.
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
+
 </t:pageTemplate>

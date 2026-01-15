@@ -9,8 +9,10 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+
 import org.common.JobDto;
 import org.ejb.JobBean;
+
 import java.io.IOException;
 import java.util.List;
 
@@ -26,6 +28,7 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // păstrăm funcționalitatea colegului: doar joburi disponibile
         List<JobDto> jobs = jobBean.findAvailableJobs();
 
         request.setAttribute("jobs", jobs);
@@ -37,10 +40,16 @@ public class JobServlet extends HttpServlet {
             throws ServletException, IOException {
 
         String domeniu = request.getParameter("domeniu");
-        String firma = request.getParameter("firma");
         String perioada = request.getParameter("perioada");
         String numePozitie = request.getParameter("numePozitie");
         String descriere = request.getParameter("descriere");
+
+        String firma;
+        if (request.isUserInRole("DEPARTAMENT")) {
+            firma = "DEPARTAMENT"; // funcționalitatea ta
+        } else {
+            firma = request.getParameter("firma");
+        }
 
         Integer numarLocuri;
         try {
@@ -49,12 +58,18 @@ public class JobServlet extends HttpServlet {
             numarLocuri = 1;
         }
 
-        String emailCreator = request.getRemoteUser();
+        // mai corect decât getRemoteUser în multe setări
+        String emailCreator = (request.getUserPrincipal() != null)
+                ? request.getUserPrincipal().getName()
+                : request.getRemoteUser();
 
         try {
             jobBean.createJob(domeniu, firma, perioada, numePozitie, descriere, numarLocuri, emailCreator);
         } catch (SecurityException e) {
             e.printStackTrace();
+            // opțional: poți trimite un mesaj de eroare în JSP
+            // response.sendRedirect(request.getContextPath() + "/JobServlet?error=not_allowed");
+            // return;
         }
 
         response.sendRedirect(request.getContextPath() + "/JobServlet");
