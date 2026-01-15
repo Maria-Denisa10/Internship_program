@@ -22,7 +22,6 @@ public class JobBean {
     @PersistenceContext
     private EntityManager em;
 
-    // --- METODA NOUĂ (Pentru filtrare dashboard) ---
     public List<JobDto> findAvailableJobs() {
         List<JobPractica> entities = em.createQuery(
                         "SELECT j FROM JobPractica j WHERE j.status = 'ACCEPTED' " +
@@ -32,9 +31,6 @@ public class JobBean {
 
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
-    // ----------------------------------------------
-
-    // --- METODELE ORIGINALE (Toate păstrate) ---
 
     public List<JobDto> findAllJobs() {
         List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
@@ -48,7 +44,19 @@ public class JobBean {
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
-    public void createJob(String domeniu, String firma, String perioada, String nume, String desc, Integer locuri) {
+    public void createJob(String domeniu, String firma, String perioada, String nume, String desc, Integer locuri, String emailCreator) {
+
+        if (emailCreator == null || emailCreator.isEmpty()) {
+            throw new SecurityException("Utilizator neidentificat.");
+        }
+
+        boolean isCompanie = emailCreator.contains("@companie");
+        boolean isDepartament = emailCreator.contains("@ulbsibiu");
+
+        if (!isCompanie && !isDepartament) {
+            throw new SecurityException("Acces interzis: Doar Companiile si Departamentul pot crea joburi.");
+        }
+
         JobPractica entity = new JobPractica();
         entity.setDomeniu(domeniu);
         entity.setFirma(firma);
@@ -104,7 +112,6 @@ public class JobBean {
         em.persist(application);
     }
 
-    // Această metodă lipsea în versiunea intermediară, dar acum este AICI:
     public List<JobApplicantsDto> findApplicantsGroupedByJob() {
         List<JobPractica> jobs = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class).getResultList();
 

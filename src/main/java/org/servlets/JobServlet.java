@@ -26,11 +26,9 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // MODIFICARE: Folosim metoda care filtrează joburile pline
         List<JobDto> jobs = jobBean.findAvailableJobs();
 
         request.setAttribute("jobs", jobs);
-
         request.getRequestDispatcher("/WEB-INF/pages/dashboard.jsp").forward(request, response);
     }
 
@@ -38,7 +36,6 @@ public class JobServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // Această metodă este IDENTICĂ cu cea originală. Funcționalitatea de creare este păstrată.
         String domeniu = request.getParameter("domeniu");
         String firma = request.getParameter("firma");
         String perioada = request.getParameter("perioada");
@@ -52,7 +49,13 @@ public class JobServlet extends HttpServlet {
             numarLocuri = 1;
         }
 
-        jobBean.createJob(domeniu, firma, perioada, numePozitie, descriere, numarLocuri);
+        String emailCreator = request.getRemoteUser();
+
+        try {
+            jobBean.createJob(domeniu, firma, perioada, numePozitie, descriere, numarLocuri, emailCreator);
+        } catch (SecurityException e) {
+            e.printStackTrace();
+        }
 
         response.sendRedirect(request.getContextPath() + "/JobServlet");
     }
