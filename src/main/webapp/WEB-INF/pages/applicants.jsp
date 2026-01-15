@@ -83,7 +83,7 @@
                                                 <div class="modal-dialog modal-dialog-centered">
                                                     <div class="modal-content border-0 shadow">
                                                         <div class="modal-header bg-primary text-white">
-                                                            <h5 class="modal-title fw-bold"><i class="fas fa-paper-plane me-2"></i>Mesaj nou către ${a.numeStudent}</h5>
+                                                            <h5 class="modal-title fw-bold"><i class="fas fa-paper-plane me-2"></i>Mesaj nou catre ${a.numeStudent}</h5>
                                                             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                                                         </div>
                                                         <form action="${pageContext.request.contextPath}/SendMessageServlet" method="POST">
@@ -98,11 +98,11 @@
                                                                 </div>
                                                                 <div class="mb-3">
                                                                     <label class="form-label fw-bold text-dark">Mesaj</label>
-                                                                    <textarea name="continut" class="form-control" rows="5" placeholder="Scrie mesajul tău..." required></textarea>
+                                                                    <textarea name="continut" class="form-control" rows="5" placeholder="Scrie mesajul tau..." required></textarea>
                                                                 </div>
                                                             </div>
                                                             <div class="modal-footer bg-light">
-                                                                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Anulează</button>
+                                                                <button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Anuleaza</button>
                                                                 <button type="submit" class="btn btn-primary rounded-pill px-4">Trimite Mesaj</button>
                                                             </div>
                                                         </form>
