@@ -1,7 +1,6 @@
 package org.servlets;
 
 import jakarta.annotation.security.DeclareRoles;
-import jakarta.ejb.EJB;
 import jakarta.inject.Inject;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.HttpConstraint;
@@ -27,7 +26,9 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        List<JobDto> jobs = jobBean.findApprovedJobs();
+        // MODIFICARE: Folosim metoda care filtrează joburile pline
+        List<JobDto> jobs = jobBean.findAvailableJobs();
+
         request.setAttribute("jobs", jobs);
 
         request.getRequestDispatcher("/WEB-INF/pages/dashboard.jsp").forward(request, response);
@@ -37,6 +38,7 @@ public class JobServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
+        // Această metodă este IDENTICĂ cu cea originală. Funcționalitatea de creare este păstrată.
         String domeniu = request.getParameter("domeniu");
         String firma = request.getParameter("firma");
         String perioada = request.getParameter("perioada");

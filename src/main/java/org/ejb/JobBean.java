@@ -9,6 +9,7 @@ import org.common.JobDto;
 import org.common.MesajDto;
 import org.entities.JobPractica;
 import org.entities.Candidatura;
+import org.entities.Mesaj;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,6 +21,20 @@ public class JobBean {
 
     @PersistenceContext
     private EntityManager em;
+
+    // --- METODA NOUĂ (Pentru filtrare dashboard) ---
+    public List<JobDto> findAvailableJobs() {
+        List<JobPractica> entities = em.createQuery(
+                        "SELECT j FROM JobPractica j WHERE j.status = 'ACCEPTED' " +
+                                "AND j.numarPosturi > (SELECT COUNT(c) FROM Candidatura c WHERE c.jobId = j.id AND c.status = 'ACCEPTED')",
+                        JobPractica.class)
+                .getResultList();
+
+        return entities.stream().map(this::mapToDto).collect(Collectors.toList());
+    }
+    // ----------------------------------------------
+
+    // --- METODELE ORIGINALE (Toate păstrate) ---
 
     public List<JobDto> findAllJobs() {
         List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
@@ -64,7 +79,6 @@ public class JobBean {
         if ("ACCEPTED".equals(newStatus)) {
             JobPractica job = em.find(JobPractica.class, c.getJobId());
 
-            // Verificare limită locuri
             Long acceptedCount = em.createQuery(
                             "SELECT COUNT(c) FROM Candidatura c WHERE c.jobId = :jId AND c.status = 'ACCEPTED'", Long.class)
                     .setParameter("jId", c.getJobId())
@@ -90,6 +104,7 @@ public class JobBean {
         em.persist(application);
     }
 
+    // Această metodă lipsea în versiunea intermediară, dar acum este AICI:
     public List<JobApplicantsDto> findApplicantsGroupedByJob() {
         List<JobPractica> jobs = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class).getResultList();
 
@@ -137,46 +152,32 @@ public class JobBean {
         );
     }
 
-    private JobDto mapToDto(JobPractica j) {
-        return new JobDto(
-                j.getId(), j.getDomeniu(), j.getFirma(), j.getPerioada(),
-                j.getNumePozitie(), j.getDescriere(), j.getNumarPosturi(), j.getStatus()
-        );
-    }
-
     public void updateApplicantGrade(Long applicationId, Integer nota) {
         Candidatura c = em.find(Candidatura.class, applicationId);
         if (c != null) {
             c.setNota(nota);
-            em.merge(c); // Salvează modificarea în baza de date
+            em.merge(c);
         }
     }
 
-
     public void trimiteMesaj(String expeditor, String destinatar, String titlu, String continut) {
-        // Corecție: Declarația trebuie să fie 'Mesaj mesaj = new Mesaj();'
         org.entities.Mesaj mesaj = new org.entities.Mesaj();
-
         mesaj.setExpeditorEmail(expeditor);
         mesaj.setDestinatarEmail(destinatar);
         mesaj.setTitlu(titlu);
         mesaj.setContinut(continut);
         mesaj.setDataTrimitere(LocalDateTime.now());
-
-        // Acum variabila 'mesaj' este sigur inițializată
         em.persist(mesaj);
     }
 
     public List<MesajDto> getMesajePentruUtilizator(String emailDestinatar) {
         try {
-            // 1. Executăm interogarea JPQL pentru a lua entitățile Mesaj
             List<org.entities.Mesaj> mesajeEntitate = em.createQuery(
-                            "SELECT m FROM Mesaj m WHERE m.destinatarEmail = :email ORDER BY " +
-                                    "m.dataTrimitere DESC", org.entities.Mesaj.class)
+                            "SELECT m FROM Mesaj m WHERE m.destinatarEmail = :email ORDER BY m.dataTrimitere DESC",
+                            org.entities.Mesaj.class)
                     .setParameter("email", emailDestinatar)
                     .getResultList();
 
-            // 2. Mapăm lista de Entități în lista de DTO-uri
             List<MesajDto> mesajeDto = new ArrayList<>();
             for (org.entities.Mesaj m : mesajeEntitate) {
                 mesajeDto.add(new MesajDto(
@@ -188,11 +189,16 @@ public class JobBean {
                         m.getDataTrimitere()
                 ));
             }
-
             return mesajeDto;
         } catch (Exception e) {
-            // În caz de eroare, returnăm o listă goală pentru a nu crăpa interfața
             return new ArrayList<>();
         }
+    }
+
+    private JobDto mapToDto(JobPractica j) {
+        return new JobDto(
+                j.getId(), j.getDomeniu(), j.getFirma(), j.getPerioada(),
+                j.getNumePozitie(), j.getDescriere(), j.getNumarPosturi(), j.getStatus()
+        );
     }
 }
