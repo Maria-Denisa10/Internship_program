@@ -366,5 +366,22 @@ public class JobBean {
                 j.getId(), j.getDomeniu(), j.getFirma(), j.getPerioada(),
                 j.getNumePozitie(), j.getDescriere(), j.getNumarPosturi(), j.getStatus()
         );
+
     }
+    public boolean hasPendingApplication(Long jobId, String studentEmail) {
+
+        Long count = em.createQuery(
+                        "SELECT COUNT(c) FROM Candidatura c " +
+                                "WHERE c.jobId = :jobId " +
+                                "AND LOWER(c.emailStudent) = LOWER(:email) " +
+                                "AND c.status = 'PENDING'",
+                        Long.class
+                )
+                .setParameter("jobId", jobId)
+                .setParameter("email", studentEmail)
+                .getSingleResult();
+
+        return count != null && count > 0;
+    }
+
 }

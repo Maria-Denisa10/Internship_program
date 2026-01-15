@@ -3,6 +3,11 @@
 
 <t:pageTemplate pageTitle="Dashboard Practica ULBS">
     <div class="container mt-4">
+        <c:if test="${param.error == 'already_applied'}">
+            <div class="alert alert-warning">
+                You already applied for this job. Please wait for a response.
+            </div>
+        </c:if>
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>Posturi pentru practica</h2>
 
@@ -41,12 +46,23 @@
 
                         <div class="card-footer bg-transparent border-top-0">
                                 <%-- Studenții pot aplica --%>
-                            <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
-                                <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
-                                   class="btn btn-outline-primary w-100 mb-2">
-                                    Apply Now
-                                </a>
-                            </c:if>
+                                    <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
+
+                                        <c:set var="alreadyApplied" value="${appliedMap[job.id]}" />
+                                        <c:if test="${!alreadyApplied}">
+                                            <a href="${pageContext.request.contextPath}/ApplyServlet?jobId=${job.id}"
+                                               class="btn btn-outline-primary w-100 mb-2">
+                                                Apply Now
+                                            </a>
+                                        </c:if>
+
+                                        <c:if test="${alreadyApplied}">
+                                            <button class="btn btn-secondary w-100 mb-2" disabled>
+                                                Already applied (pending)
+                                            </button>
+                                        </c:if>
+
+                                    </c:if>
                         </div>
                     </div>
                 </div>

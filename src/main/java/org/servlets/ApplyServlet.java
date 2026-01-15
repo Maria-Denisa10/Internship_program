@@ -43,7 +43,11 @@ public class ApplyServlet extends HttpServlet {
             String numeStudent = request.getParameter("numeStudent");
             String emailStudent = request.getParameter("emailStudent");
             String mesaj = request.getParameter("mesaj");
-
+// === BLOCK MULTIPLE APPLICATIONS ===
+            if (jobBean.hasPendingApplication(jobId, emailStudent)) {
+                response.sendRedirect(request.getContextPath() + "/JobServlet?error=already_applied");
+                return;
+            }
             Part filePart = request.getPart("cv");
 
             String fileName = System.currentTimeMillis() + "_cv.pdf";

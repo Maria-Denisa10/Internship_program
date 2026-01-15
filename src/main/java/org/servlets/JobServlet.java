@@ -9,6 +9,8 @@ import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import java.util.Map;
+import java.util.HashMap;
 
 import org.common.JobDto;
 import org.ejb.JobBean;
@@ -36,6 +38,7 @@ public class JobServlet extends HttpServlet {
 
         if (request.isUserInRole("STUDENT")) {
             jobs = jobBean.findAvailableJobs();
+
         } else if (request.isUserInRole("COMPANIE")) {
             jobs = jobBean.findJobsForCompany(emailCreator);
         } else {
@@ -43,6 +46,25 @@ public class JobServlet extends HttpServlet {
         }
 
         request.setAttribute("jobs", jobs);
+        if (request.isUserInRole("STUDENT")) {
+
+            String studentEmail = emailCreator;
+            Map<Long, Boolean> appliedMap = new HashMap<>();
+
+            for (JobDto job : jobs) {
+                boolean applied = jobBean.hasPendingApplication(job.getId(), studentEmail);
+                appliedMap.put(job.getId(), applied);
+            }
+
+            request.setAttribute("appliedMap", appliedMap);
+            request.setAttribute("studentEmail", studentEmail);
+        }
+
+        if (request.isUserInRole("STUDENT")) {
+            String studentEmail = emailCreator;
+            request.setAttribute("studentEmail", studentEmail);
+        }
+
         request.getRequestDispatcher("/WEB-INF/pages/dashboard.jsp").forward(request, response);
     }
 
