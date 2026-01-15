@@ -3,16 +3,26 @@
 
 <t:pageTemplate pageTitle="Dashboard Practica ULBS">
     <div class="container mt-4">
-        <div class="d-flex justify-content-between mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
             <h2>Posturi pentru practica</h2>
 
-            <c:if test="${pageContext.request.isUserInRole('COMPANIE') || pageContext.request.isUserInRole('DEPARTAMENT')}">
-                <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#createJobModal">
-                    <i class="fas fa-plus-circle"></i> Create Job
-                </button>
-            </c:if>
+            <div class="d-flex gap-2">
+                <c:if test="${pageContext.request.isUserInRole('COMPANIE')}">
+                    <a href="${pageContext.request.contextPath}/ApplicantsServlet"
+                       class="btn btn-outline-dark">
+                        View Applicants
+                    </a>
+                </c:if>
 
+                <c:if test="${pageContext.request.isUserInRole('COMPANIE') || pageContext.request.isUserInRole('DEPARTAMENT')}">
+                    <button type="button" class="btn btn-warning"
+                            data-bs-toggle="modal" data-bs-target="#createJobModal">
+                        <i class="fas fa-plus-circle"></i> Create Job
+                    </button>
+                </c:if>
+            </div>
         </div>
+
 
         <div class="row">
             <c:forEach var="job" items="${jobs}">
@@ -37,16 +47,7 @@
                                     Apply Now
                                 </a>
                             </c:if>
-
-                                <%-- Companiile și Departamentul pot vedea cine a aplicat --%>
-                            <c:if test="${pageContext.request.isUserInRole('COMPANIE') }">
-                                <a href="${pageContext.request.contextPath}/ApplicantsServlet?jobId=${job.id}"
-                                   class="btn btn-outline-dark w-100">
-                                    View Applicants
-                                </a>
-                            </c:if>
                         </div>
-
                     </div>
                 </div>
             </c:forEach>

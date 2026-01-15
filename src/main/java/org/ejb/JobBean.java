@@ -45,6 +45,61 @@ public class JobBean {
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
+    // găsește toți aplicanții grupați după job pentru joburile create de compania logată
+
+    public List<JobApplicantsDto> findApplicantsGroupedByJobForCreator(String creatorEmail) {
+
+        List<JobPractica> jobs = em.createQuery(
+                        "SELECT j FROM JobPractica j " +
+                                "WHERE LOWER(j.creatorEmail) = LOWER(:email) " +
+                                "ORDER BY j.id DESC",
+                        JobPractica.class)
+                .setParameter("email", creatorEmail)
+                .getResultList();
+
+        return jobs.stream().map(job -> {
+
+            List<Candidatura> apps = em.createQuery(
+                            "SELECT c FROM Candidatura c WHERE c.jobId = :jobId ORDER BY c.id DESC",
+                            Candidatura.class)
+                    .setParameter("jobId", job.getId())
+                    .getResultList();
+
+            List<ApplicantDto> applicantDtos = apps.stream()
+                    .map(c -> new ApplicantDto(
+                            c.getId(),
+                            c.getJobId(),
+                            job.getNumePozitie(),
+                            c.getNumeStudent(),
+                            c.getEmailStudent(),
+                            c.getMesaj(),
+                            c.getCvFileName(),
+                            c.getNota(),
+                            c.getStatus()
+                    ))
+                    .collect(Collectors.toList());
+
+            return new JobApplicantsDto(mapToDto(job), applicantDtos);
+
+        }).collect(Collectors.toList());
+    }
+
+// verifică dacă o aplicație aparține unui job creat de compania logată
+    public boolean isApplicationOwnedByCreator(Long applicationId, String creatorEmail) {
+        Long cnt = em.createQuery(
+                        "SELECT COUNT(c) FROM Candidatura c " +
+                                "WHERE c.id = :appId " +
+                                "AND c.jobId IN (" +
+                                "   SELECT j.id FROM JobPractica j WHERE LOWER(j.creatorEmail) = LOWER(:email)" +
+                                ")",
+                        Long.class
+                )
+                .setParameter("appId", applicationId)
+                .setParameter("email", creatorEmail)
+                .getSingleResult();
+
+        return cnt != null && cnt > 0;
+    }
 
     public List<JobDto> findAllJobs() {
         List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)

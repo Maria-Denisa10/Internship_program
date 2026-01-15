@@ -33,6 +33,11 @@
                                     <i class="fas fa-envelope me-1"></i> Mesajele Mele
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
+                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                </a>
+                            </li>
                         </c:if>
 
                         <%-- 2. COMPANIE --%>
