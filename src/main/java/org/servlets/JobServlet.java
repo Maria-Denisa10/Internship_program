@@ -28,8 +28,19 @@ public class JobServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
 
-        // păstrăm funcționalitatea colegului: doar joburi disponibile
-        List<JobDto> jobs = jobBean.findAvailableJobs();
+        String emailCreator = (request.getUserPrincipal() != null)
+                ? request.getUserPrincipal().getName()
+                : request.getRemoteUser();
+
+        List<JobDto> jobs;
+
+        if (request.isUserInRole("STUDENT")) {
+            jobs = jobBean.findAvailableJobs();
+        } else if (request.isUserInRole("COMPANIE")) {
+            jobs = jobBean.findJobsForCompany(emailCreator);
+        } else {
+            jobs = jobBean.findAllJobs();
+        }
 
         request.setAttribute("jobs", jobs);
         request.getRequestDispatcher("/WEB-INF/pages/dashboard.jsp").forward(request, response);
@@ -44,13 +55,6 @@ public class JobServlet extends HttpServlet {
         String numePozitie = request.getParameter("numePozitie");
         String descriere = request.getParameter("descriere");
 
-        String firma;
-        if (request.isUserInRole("DEPARTAMENT")) {
-            firma = "DEPARTAMENT"; // funcționalitatea ta
-        } else {
-            firma = request.getParameter("firma");
-        }
-
         Integer numarLocuri;
         try {
             numarLocuri = Integer.parseInt(request.getParameter("numarLocuri"));
@@ -58,20 +62,28 @@ public class JobServlet extends HttpServlet {
             numarLocuri = 1;
         }
 
-        // mai corect decât getRemoteUser în multe setări
+        // email-ul creatorului
         String emailCreator = (request.getUserPrincipal() != null)
                 ? request.getUserPrincipal().getName()
                 : request.getRemoteUser();
+
+        // firma setată în funcție de rol
+        String firma;
+        if (request.isUserInRole("DEPARTAMENT")) {
+            firma = "DEPARTAMENT";
+        } else if (request.isUserInRole("COMPANIE")) {
+            firma = emailCreator; // ca să putem filtra "joburile mele"
+        } else {
+            firma = request.getParameter("firma");
+        }
 
         try {
             jobBean.createJob(domeniu, firma, perioada, numePozitie, descriere, numarLocuri, emailCreator);
         } catch (SecurityException e) {
             e.printStackTrace();
-            // opțional: poți trimite un mesaj de eroare în JSP
-            // response.sendRedirect(request.getContextPath() + "/JobServlet?error=not_allowed");
-            // return;
         }
 
         response.sendRedirect(request.getContextPath() + "/JobServlet");
     }
+
 }

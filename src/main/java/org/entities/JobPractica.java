@@ -30,6 +30,17 @@ public class JobPractica {
     @Column(name = "status")
     private String status = "PENDING"; // Valori posibile: PENDING, ACCEPTED, REJECTED
 
+    @Column(name = "creatorEmail")
+    private String creatorEmail;
+
+    public String getCreatorEmail() {
+        return creatorEmail;
+    }
+
+    public void setCreatorEmail(String creatorEmail) {
+        this.creatorEmail = creatorEmail;
+    }
+
     public String getStatus() {
         return status;
     }

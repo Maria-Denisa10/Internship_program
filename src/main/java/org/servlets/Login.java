@@ -53,7 +53,7 @@ public class Login extends HttpServlet {
         if (request.isUserInRole("DEPARTAMENT")) {
             response.sendRedirect(request.getContextPath() + "/MyAccount");
         } else if (request.isUserInRole("COMPANIE")) {
-            response.sendRedirect(request.getContextPath() + "/AllJobsServlet");
+            response.sendRedirect(request.getContextPath() + "/JobServlet");
         } else if (request.isUserInRole("STUDENT")) {
             response.sendRedirect(request.getContextPath() + "/JobServlet");
 

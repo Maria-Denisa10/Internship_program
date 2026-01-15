@@ -37,14 +37,9 @@
 
                         <%-- 2. COMPANIE --%>
                         <c:if test="${pageContext.request.isUserInRole('COMPANIE')}">
-                            <li class="nav-item">
-                                <a class="nav-link text-info" href="${pageContext.request.contextPath}/CompanyDashboardServlet">
-                                    <i class="fas fa-building me-1"></i> Dashboard Companie
-                                </a>
-                            </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="${pageContext.request.contextPath}/AllJobsServlet">
+                                <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
                                     <i class="fas fa-history me-1"></i> Joburi
                                 </a>
                             </li>

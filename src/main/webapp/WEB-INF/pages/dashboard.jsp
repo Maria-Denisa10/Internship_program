@@ -8,7 +8,7 @@
 
             <c:if test="${pageContext.request.isUserInRole('COMPANIE') || pageContext.request.isUserInRole('DEPARTAMENT')}">
                 <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#createJobModal">
-                    <i class="fas fa-plus-circle"></i> Create Job Practica
+                    <i class="fas fa-plus-circle"></i> Create Job
                 </button>
             </c:if>
 

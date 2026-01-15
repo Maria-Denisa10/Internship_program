@@ -33,6 +33,19 @@ public class JobBean {
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
+    public List<JobDto> findJobsForCompany(String emailCreator) {
+        List<JobPractica> entities = em.createQuery(
+                        "SELECT j FROM JobPractica j " +
+                                "WHERE LOWER(j.creatorEmail) = LOWER(:email) " +
+                                "ORDER BY j.id DESC",
+                        JobPractica.class)
+                .setParameter("email", emailCreator)
+                .getResultList();
+
+        return entities.stream().map(this::mapToDto).collect(Collectors.toList());
+    }
+
+
     public List<JobDto> findAllJobs() {
         List<JobPractica> entities = em.createQuery("SELECT j FROM JobPractica j", JobPractica.class)
                 .getResultList();
@@ -47,8 +60,6 @@ public class JobBean {
         return entities.stream().map(this::mapToDto).collect(Collectors.toList());
     }
 
-    // ✅ păstrăm semnătura colegului + securitatea lui
-    // ✅ adăugăm logica ta: departament -> ACCEPTED și firma=DEPARTAMENT + trim
     public void createJob(String domeniu,
                           String firma,
                           String perioada,
@@ -69,6 +80,8 @@ public class JobBean {
         }
 
         JobPractica entity = new JobPractica();
+        entity.setCreatorEmail(emailCreator);
+
         entity.setDomeniu(domeniu);
 
         // firma: dacă e departament, o forțăm "DEPARTAMENT"
@@ -82,6 +95,8 @@ public class JobBean {
         entity.setNumePozitie(nume);
         entity.setDescriere(desc);
         entity.setNumarPosturi(locuri);
+
+        entity.setCreatorEmail(emailCreator);
 
         // status: departament ACCEPTED, altfel PENDING
         if (isDepartament) {
@@ -105,7 +120,6 @@ public class JobBean {
         }
     }
 
-    // ✅ varianta TA completă: update candidaturi + update/insert user_groups
     public String updateApplicantStatus(Long applicationId, String newStatus) {
         Candidatura c = em.find(Candidatura.class, applicationId);
         if (c == null) return "Error: Application not found";
@@ -124,12 +138,12 @@ public class JobBean {
             }
         }
 
-        // 1) update candidatura
+        //  update candidatura
         c.setStatus(newStatus);
         em.merge(c);
         em.flush();
 
-        // 2) update user_groups.status (pentru STUDENT)
+        //  update user_groups.status (pentru STUDENT)
         String emailStudent = c.getEmailStudent();
         if (emailStudent != null && !emailStudent.trim().isEmpty()) {
 
@@ -156,7 +170,6 @@ public class JobBean {
         return "SUCCESS";
     }
 
-    // ✅ varianta TA: când studentul aplică, trecem status-ul în user_groups la PENDING
     public void createApplication(Long jobId, String nume, String email, String cvName, String mesaj) {
 
         updateUserGroupStatus(email, "PENDING");
@@ -171,7 +184,7 @@ public class JobBean {
         em.persist(application);
     }
 
-    // helper (din varianta ta)
+    // helper method
     private void updateUserGroupStatus(String email, String status) {
         if (email == null || email.trim().isEmpty()) return;
 
@@ -221,7 +234,7 @@ public class JobBean {
         }).collect(Collectors.toList());
     }
 
-    // ✅ metoda ta – folosită în UnassignedStudentsServlet
+
     public List<JobPractica> getDepartamentJobs() {
         return em.createQuery(
                         "SELECT j FROM JobPractica j WHERE j.firma = :firma",
