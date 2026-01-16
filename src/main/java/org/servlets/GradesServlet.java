@@ -2,6 +2,8 @@
 
     import jakarta.ejb.EJB;
     import jakarta.servlet.ServletException;
+    import jakarta.servlet.annotation.HttpConstraint;
+    import jakarta.servlet.annotation.ServletSecurity;
     import jakarta.servlet.annotation.WebServlet;
     import jakarta.servlet.http.HttpServlet;
     import jakarta.servlet.http.HttpServletRequest;
@@ -11,6 +13,7 @@
 
     import java.io.IOException;
     import java.util.List;
+
 
     @WebServlet(name = "GradesServlet", value = "/GradesServlet")
     public class GradesServlet extends HttpServlet {
@@ -29,6 +32,16 @@
 
         @Override
         protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+
+            if (request.isUserInRole("STUDENT")) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Studentul nu poate modifica notele.");
+                return;
+            }
+            if (!request.isUserInRole("COMPANIE") && !request.isUserInRole("DEPARTAMENT")) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acces interzis.");
+                return;
+            }
+
             try {
                 Long applicationId = Long.parseLong(request.getParameter("applicationId"));
                 Integer nota = Integer.parseInt(request.getParameter("nota"));

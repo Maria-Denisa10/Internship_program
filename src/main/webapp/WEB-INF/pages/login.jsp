@@ -31,6 +31,13 @@
                         <button type="submit" class="btn btn-primary w-100">Autentificare</button>
                     </form>
 
+                    <c:if test="${not empty error}">
+                        <div class="alert alert-danger text-center">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                ${error}
+                        </div>
+                    </c:if>
+
                 </div>
             </div>
 
