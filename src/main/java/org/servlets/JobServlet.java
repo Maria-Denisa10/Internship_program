@@ -110,28 +110,41 @@ public class JobServlet extends HttpServlet {
             numarLocuri = 1;
         }
 
-        // email-ul creatorului
         String emailCreator = (request.getUserPrincipal() != null)
                 ? request.getUserPrincipal().getName()
                 : request.getRemoteUser();
 
-        // firma setată în funcție de rol
         String firma;
         if (request.isUserInRole("DEPARTAMENT")) {
             firma = "DEPARTAMENT";
         } else if (request.isUserInRole("COMPANIE")) {
-            firma = emailCreator; // ca să putem filtra "joburile mele"
+            firma = emailCreator; // filtrare „joburile mele”
         } else {
             firma = request.getParameter("firma");
         }
 
         try {
-            jobBean.createJob(domeniu, firma, perioada, numePozitie, descriere, numarLocuri, emailCreator);
-        } catch (SecurityException e) {
+            jobBean.createJob(
+                    domeniu,
+                    firma,
+                    perioada,
+                    numePozitie,
+                    descriere,
+                    numarLocuri,
+                    emailCreator
+            );
+        } catch (Exception e) {
+            // log în server.log
             e.printStackTrace();
+
+            request.getSession().setAttribute(
+                    "errorMessage",
+                    "Eroare la crearea jobului. Verifică datele introduse."
+            );
         }
 
         response.sendRedirect(request.getContextPath() + "/JobServlet");
     }
+
 
 }
