@@ -79,29 +79,40 @@
 
 
                                                 <c:otherwise>
-                                                    <form action="${pageContext.request.contextPath}/GradesServlet"
-                                                          method="POST"
-                                                          class="d-flex justify-content-end align-items-center">
+                                                    <c:choose>
+                                                        <c:when test="${pageContext.request.isUserInRole('DEPARTAMENT') && block.job.firma != 'DEPARTAMENT'}">
+                                                            <span class="badge bg-secondary bg-opacity-10 text-secondary border border-secondary border-opacity-25 px-3 py-2">
+                                                                <i class="fas fa-lock me-1"></i> Notare rezervata companiei
+                                                            </span>
+                                                        </c:when>
 
-                                                        <input type="hidden" name="applicationId" value="${a.applicationId}">
+                                                        <%-- Altfel (e Companie sau e Departament pentru job intern), afișăm formularul --%>
+                                                        <c:otherwise>
+                                                            <form action="${pageContext.request.contextPath}/GradesServlet"
+                                                                  method="POST"
+                                                                  class="d-flex justify-content-end align-items-center">
 
-                                                        <div class="d-flex align-items-center">
-                                                            <div class="me-2" style="width: 75px;">
-                                                                <input type="number"
-                                                                       name="nota"
-                                                                       value="${a.nota}"
-                                                                       min="1" max="10"
-                                                                       class="form-control form-control-sm text-center fw-bold border-primary"
-                                                                       placeholder="1-10"
-                                                                       required>
-                                                            </div>
+                                                                <input type="hidden" name="applicationId" value="${a.applicationId}">
 
-                                                            <button type="submit"
-                                                                    class="btn btn-sm btn-success shadow-sm d-flex align-items-center px-3">
-                                                                <i class="fas fa-check-circle me-1"></i> Posteaza Nota
-                                                            </button>
-                                                        </div>
-                                                    </form>
+                                                                <div class="d-flex align-items-center">
+                                                                    <div class="me-2" style="width: 75px;">
+                                                                        <input type="number"
+                                                                               name="nota"
+                                                                               value="${a.nota}"
+                                                                               min="1" max="10"
+                                                                               class="form-control form-control-sm text-center fw-bold border-primary"
+                                                                               placeholder="1-10"
+                                                                               required>
+                                                                    </div>
+
+                                                                    <button type="submit"
+                                                                            class="btn btn-sm btn-success shadow-sm d-flex align-items-center px-3">
+                                                                        <i class="fas fa-check-circle me-1"></i> Posteaza Nota
+                                                                    </button>
+                                                                </div>
+                                                            </form>
+                                                        </c:otherwise>
+                                                    </c:choose>
                                                 </c:otherwise>
 
                                             </c:choose>

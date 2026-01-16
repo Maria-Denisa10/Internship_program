@@ -33,28 +33,57 @@
         @Override
         protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 
+            // 1. Păstrăm verificările de securitate ale colegului tău
             if (request.isUserInRole("STUDENT")) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Studentul nu poate modifica notele.");
                 return;
             }
+
             if (!request.isUserInRole("COMPANIE") && !request.isUserInRole("DEPARTAMENT")) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Acces interzis.");
                 return;
             }
 
             try {
+                // 2. Preluăm datele din formular
                 Long applicationId = Long.parseLong(request.getParameter("applicationId"));
                 Integer nota = Integer.parseInt(request.getParameter("nota"));
 
-                if (nota >= 1 && nota <= 10) {
-                    jobBean.updateApplicantGrade(applicationId, nota);
-                } else {
-                    request.getSession().setAttribute("errorMessage", "Nota trebuie să fie între 1 și 10!");
+                // 3. Identificăm firma care a postat jobul
+                String numeFirma = jobBean.getCompanyNameByApplicationId(applicationId);
+
+                boolean permisuneSalvare = false;
+
+                // 4. Aplicăm restricția cerută de tine, păstrând contextul colegului
+                if (request.isUserInRole("DEPARTAMENT")) {
+                    // Dacă ești de la DEPARTAMENT, poți nota doar dacă jobul e intern
+                    if ("DEPARTAMENT".equalsIgnoreCase(numeFirma)) {
+                        permisuneSalvare = true;
+                    } else {
+                        request.getSession().setAttribute("errorMessage", "Departamentul poate nota doar studenții de la practica internă!");
+                    }
+                } else if (request.isUserInRole("COMPANIE")) {
+                    // Dacă ești COMPANIE, presupunem că poți nota (colegul tău a lăsat accesul liber aici)
+                    permisuneSalvare = true;
                 }
+
+                // 5. Executăm salvarea doar dacă s-a trecut de validarea firmei
+                if (permisuneSalvare) {
+                    if (nota >= 1 && nota <= 10) {
+                        jobBean.updateApplicantGrade(applicationId, nota);
+                        request.getSession().setAttribute("successMessage", "Nota a fost salvată cu succes!");
+                    } else {
+                        request.getSession().setAttribute("errorMessage", "Nota trebuie să fie între 1 și 10!");
+                    }
+                }
+
             } catch (NumberFormatException e) {
                 request.getSession().setAttribute("errorMessage", "Date introduse incorect!");
+            } catch (Exception e) {
+                request.getSession().setAttribute("errorMessage", "Eroare la server: " + e.getMessage());
             }
 
+            // 6. Redirecționarea originală
             response.sendRedirect(request.getContextPath() + "/GradesServlet");
         }
     }
