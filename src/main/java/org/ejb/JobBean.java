@@ -19,7 +19,6 @@ import java.util.stream.Collectors;
 
 @Stateless
 public class JobBean {
-
     @PersistenceContext
     private EntityManager em;
 
@@ -396,5 +395,14 @@ public class JobBean {
                 .setParameter("email", emailStudent)
                 .getResultList();
     }
-
+    public String getCompanyNameByApplicationId(Long applicationId) {
+        try {
+            Candidatura c = em.find(Candidatura.class, applicationId);
+            if (c != null) {
+                JobPractica j = em.find(JobPractica.class, c.getJobId());
+                return (j != null) ? j.getFirma() : "";
+            }
+        } catch (Exception e) { e.printStackTrace(); }
+        return "";
+    }
 }

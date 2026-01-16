@@ -1,9 +1,10 @@
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<meta charset="UTF-8">
 <header>
     <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark shadow">
         <div class="container-fluid">
             <a class="navbar-brand" href="${pageContext.request.contextPath}/">
-                <i class="fas fa-graduation-cap me-2"></i>Intership ULBS
+                <span class="me-2">&#127891;</span>Intership ULBS
             </a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -19,28 +20,28 @@
                         <c:if test="${pageContext.request.isUserInRole('STUDENT')}">
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/AccountServlet">
-                                    <i class="fas fa-user-circle me-1"></i> Profilul Meu (CV)
+                                    <span class="me-2">&#128100;</span>Profilul Meu (CV)
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
-                                    <i class="fas fa-list-ul me-1"></i> Lista Joburi
+                                    <span class="me-2">&#128188;</span>Lista Joburi
                                 </a>
                             <li class="nav-item">
                             <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet?view=status">
-                                    <i class="fas fa-tasks me-1"></i> Status Joburi
+                                <span class="me-1">&#128203;</span> Status Joburi
                                 </a>
                             </li>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link ${pageContext.request.requestURI.contains('messages.jsp') ? 'active' : ''}"
                                    href="${pageContext.request.contextPath}/MessagesServlet">
-                                    <i class="fas fa-envelope me-1"></i> Mesajele Mele
+                                    <span class="me-2">&#128233;</span>Mesajele Mele
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
-                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                    <span class="me-2">&#127891;</span>Note Studenti
                                 </a>
                             </li>
                         </c:if>
@@ -50,19 +51,19 @@
 
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
-                                    <i class="fas fa-history me-1"></i> Joburi
+                                    <span class="me-2">&#128221;</span>Joburi
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
-                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                    <span class="me-2">&#127891;</span>Note Studenti
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link ${pageContext.request.requestURI.contains('messages.jsp') ? 'active' : ''}"
                                    href="${pageContext.request.contextPath}/MessagesServlet">
-                                    <i class="fas fa-envelope me-1"></i> Mesajele Mele
+                                    <span class="me-2">&#128233;</span>Mesajele Mele
                                 </a>
                             </li>
 
@@ -73,40 +74,40 @@
                         <c:if test="${pageContext.request.isUserInRole('DEPARTAMENT')}">
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
-                                    <i class="fas fa-list-ul me-1"></i> Lista Joburi
+                                    <span class="me-2">&#128221;</span>Lista Joburi
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-warning" href="${pageContext.request.contextPath}/JobApprovalServlet">
-                                    <i class="fas fa-check-double me-1"></i> Aprobari Joburi
+                                    <span class="me-2">&#9989;</span>Aprobari Joburi
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link text-warning" href="${pageContext.request.contextPath}/ImportUsersServlet">
-                                    <i class="fas fa-file-import me-1"></i> Import Studenti (CSV)
+                                    <span class="me-2">&#128197;</span>Import Studenti (CSV)
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link text-info" href="${pageContext.request.contextPath}/UnassignedStudentsServlet">
-                                    <i class="fas fa-user-clock me-1"></i> Studenti fara Job
+                                    <span class="me-2">&#9203;</span>Studenti fara Job
                                 </a>
                             </li>
 
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/UsersServlet">
-                                    <i class="fas fa-users-cog me-1"></i> Gestiune Utilizatori
+                                    <span class="me-2">&#128101;</span>Gestiune Utilizatori
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link ${pageContext.request.requestURI.contains('MyAccount') ? 'active' : ''}"
                                    href="${pageContext.request.contextPath}/MyAccount">
-                                    <i class="fas fa-user-cog me-1"></i> My Account
+                                    <span class="me-2">&#9881;</span>My Account
                                 </a>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link" href="${pageContext.request.contextPath}/GradesServlet">
-                                    <i class="fas fa-history me-1"></i> Note Studenti
+                                    <span class="me-2">&#127891;</span>Note Studenti
                                 </a>
                             </li>
                         </c:if>
@@ -119,7 +120,7 @@
                         <c:choose>
                             <c:when test="${pageContext.request.remoteUser == null}">
                                 <a class="nav-link btn btn-outline-light px-3" href="${pageContext.request.contextPath}/Login">
-                                    <i class="fas fa-sign-in-alt me-1"></i> Login
+                                    <span class="me-2">&#128273;</span>Login
                                 </a>
                             </c:when>
                             <c:otherwise>
@@ -127,7 +128,7 @@
                                      <strong>${pageContext.request.remoteUser}</strong>
                                 </span>
                                 <a class="btn btn-sm btn-danger" href="${pageContext.request.contextPath}/Logout">
-                                    <i class="fas fa-sign-out-alt"></i> Logout
+                                    <span class="me-1">&#10162;</span>Logout
                                 </a>
                             </c:otherwise>
                         </c:choose>
