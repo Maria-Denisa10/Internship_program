@@ -65,6 +65,12 @@
                                     <i class="fas fa-envelope me-1"></i> Mesajele Mele
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('MyAccount') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/MyAccount">
+                                    <i class="fas fa-user-tie me-1"></i> Profil Companie
+                                </a>
+                            </li>
 
                         </c:if>
 
