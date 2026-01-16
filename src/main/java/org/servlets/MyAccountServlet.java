@@ -1,5 +1,6 @@
 package org.servlets;
 
+import jakarta.annotation.security.DeclareRoles;
 import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.HttpConstraint;
@@ -14,7 +15,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.file.Paths;
 
-@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"DEPARTAMENT"}))
+
+@DeclareRoles({ "DEPARTAMENT"})
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = { "DEPARTAMENT"}))
 @WebServlet(name = "MyAccountServlet", value = "/MyAccount")
 @MultipartConfig(
         fileSizeThreshold = 1024 * 1024 * 1, // 1MB
@@ -32,6 +35,7 @@ public class MyAccountServlet extends HttpServlet {
         UserDto user = userBean.findByEmail(email);
         request.setAttribute("user", user);
         request.getRequestDispatcher("/WEB-INF/pages/my_account.jsp").forward(request, response);
+
     }
 
     @Override

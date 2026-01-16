@@ -67,11 +67,12 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link ${pageContext.request.requestURI.contains('MyAccount') ? 'active' : ''}"
-                                   href="${pageContext.request.contextPath}/MyAccount">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('MyAccountCompany') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/MyAccountCompany">
                                     <i class="fas fa-user-tie me-1"></i> Profil Companie
                                 </a>
                             </li>
+
 
                         </c:if>
 
