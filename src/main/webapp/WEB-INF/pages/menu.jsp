@@ -66,6 +66,12 @@
                                     <span class="me-2">&#128233;</span>Mesajele Mele
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link ${pageContext.request.requestURI.contains('MyAccount') ? 'active' : ''}"
+                                   href="${pageContext.request.contextPath}/MyAccount">
+                                    <i class="fas fa-user-tie me-1"></i> Profil Companie
+                                </a>
+                            </li>
 
                         </c:if>
 
