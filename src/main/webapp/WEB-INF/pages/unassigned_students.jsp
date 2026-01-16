@@ -18,7 +18,7 @@
 
                             <c:if test="${empty unassignedStudents}">
                                 <div class="text-muted text-center py-4">
-                                    Nu există studenți nerepartizați.
+                                    Nu exista studenti nerepartizati.
                                 </div>
                             </c:if>
 
@@ -58,7 +58,7 @@
 
                                     <c:if test="${empty departamentJobs}">
                                         <div class="text-muted text-center py-3">
-                                            Nu există joburi cu firma = "DEPARTAMENT".
+                                            Nu exista joburi cu firma = "DEPARTAMENT".
                                         </div>
                                     </c:if>
 
@@ -93,11 +93,21 @@
                     <div class="card-header bg-primary text-white">
                         <h5 class="mb-0">Info</h5>
                     </div>
+
+
+
                     <div class="card-body text-muted">
                         Selecteaza studenti din stanga, alege un job de departament, apoi apasa, Aloca.
                         Se vor introduce in tabela <strong>repartizari_departament</strong>.
                     </div>
                 </div>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3>Studenți Nealocați</h3>
+                <a href="${pageContext.request.contextPath}/UnassignedStudentsServlet?action=export"
+                   class="btn btn-outline-success shadow-sm">
+                    <i class="fas fa-file-export me-1"></i> Exporta Studenti fara practica
+                </a>
             </div>
 
         </div>
