@@ -29,8 +29,34 @@ public class JobServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        String view = request.getParameter("view");
+        if ("status".equals(view)) {
 
+            // email student
+            String studentEmail = (request.getUserPrincipal() != null)
+                    ? request.getUserPrincipal().getName()
+                    : request.getRemoteUser();
+
+            // securitate: doar STUDENT
+            if (!request.isUserInRole("STUDENT")) {
+                response.sendRedirect(request.getContextPath() + "/JobServlet");
+                return;
+            }
+
+            List<Object[]> statuses =
+                    jobBean.getApplicationsStatusForStudent(studentEmail);
+
+            request.setAttribute("statuses", statuses);
+            // atribute necesare pentru pageTemplate / menu
+            request.setAttribute("jobs", List.of());
+            request.setAttribute("appliedMap", new HashMap<Long, Boolean>());
+            request.setAttribute("studentEmail", studentEmail);
+            request.getRequestDispatcher("/WEB-INF/pages/status_jobs.jsp")
+                    .forward(request, response);
+            return; // FOARTE IMPORTANT
+        }
         String emailCreator = (request.getUserPrincipal() != null)
+
                 ? request.getUserPrincipal().getName()
                 : request.getRemoteUser();
 

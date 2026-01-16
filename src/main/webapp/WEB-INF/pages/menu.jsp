@@ -26,6 +26,11 @@
                                 <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet">
                                     <i class="fas fa-list-ul me-1"></i> Lista Joburi
                                 </a>
+                            <li class="nav-item">
+                            <a class="nav-link" href="${pageContext.request.contextPath}/JobServlet?view=status">
+                                    <i class="fas fa-tasks me-1"></i> Status Joburi
+                                </a>
+                            </li>
                             </li>
                             <li class="nav-item">
                                 <a class="nav-link ${pageContext.request.requestURI.contains('messages.jsp') ? 'active' : ''}"

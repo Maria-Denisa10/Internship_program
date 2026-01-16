@@ -383,5 +383,18 @@ public class JobBean {
 
         return count != null && count > 0;
     }
+    public List<Object[]> getApplicationsStatusForStudent(String emailStudent) {
+
+        return em.createQuery(
+                        "SELECT j.numePozitie, j.firma, c.status " +
+                                "FROM Candidatura c, JobPractica j " +
+                                "WHERE c.jobId = j.id " +
+                                "AND LOWER(c.emailStudent) = LOWER(:email) " +
+                                "ORDER BY c.id DESC",
+                        Object[].class
+                )
+                .setParameter("email", emailStudent)
+                .getResultList();
+    }
 
 }
