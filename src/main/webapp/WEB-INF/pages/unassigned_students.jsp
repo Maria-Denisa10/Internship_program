@@ -103,7 +103,7 @@
                 </div>
             </div>
             <div class="d-flex justify-content-between align-items-center mb-3">
-                <h3>Studenți Nealocați</h3>
+                <h3>Studenti Nealocati</h3>
                 <a href="${pageContext.request.contextPath}/UnassignedStudentsServlet?action=export"
                    class="btn btn-outline-success shadow-sm">
                     <i class="fas fa-file-export me-1"></i> Exporta Studenti fara practica
